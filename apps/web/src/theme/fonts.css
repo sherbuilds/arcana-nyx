@@ -5,6 +5,8 @@
   --font-chinese:
     "LXGW WenKai TC", "WenQuanYi Zen Hei", "PingFang SC", "Microsoft YaHei",
     sans-serif;
+  --font-chinese-display:
+    "WDXL Lubrifont TC", "WDXL Lubrifont SC", var(--font-chinese);
 }
 
 html {

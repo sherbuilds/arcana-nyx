@@ -3,31 +3,21 @@
 import Image from "next/image";
 import { Box, Typography } from "@mui/material";
 import type { SupportedLanguage, TarotCard } from "@cometpisces/tarot-kit";
-
-// Face-down cards must not reveal their identity (alt text, tooltips, screen readers).
-function getFaceDownLabel(
-  position: number,
-  total: number,
-  language: SupportedLanguage,
-): string {
-  return language === "zh"
-    ? `背面朝上的牌，第 ${position} 張，共 ${total} 張`
-    : `Face-down card ${position} of ${total}`;
-}
+import { getUiText } from "@/lib/glossary";
 
 interface DailyDeckGridProps {
   cards: TarotCard[];
   language: SupportedLanguage;
-  availableCardsLabel: string;
   onSelectCard: (card: TarotCard) => void;
 }
 
 export function DailyDeckGrid({
   cards,
   language,
-  availableCardsLabel,
   onSelectCard,
 }: DailyDeckGridProps) {
+  const text = getUiText(language).daily;
+
   return (
     <>
       <Box
@@ -45,7 +35,8 @@ export function DailyDeckGrid({
             key={card.id}
             component="button"
             onClick={() => onSelectCard(card)}
-            aria-label={getFaceDownLabel(index + 1, cards.length, language)}
+            // Face-down cards must not reveal their identity to screen readers or tooltips.
+            aria-label={text.faceDownCard(index + 1, cards.length)}
             sx={{
               border: "none",
               p: 0,
@@ -81,7 +72,7 @@ export function DailyDeckGrid({
         color="text.secondary"
         sx={{ textAlign: "center" }}
       >
-        {cards.length} {availableCardsLabel}
+        {text.cardsAvailable(cards.length)}
       </Typography>
     </>
   );

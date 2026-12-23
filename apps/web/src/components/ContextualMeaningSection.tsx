@@ -6,6 +6,7 @@ import type {
   CardOrientation,
   SupportedLanguage,
 } from "@cometpisces/tarot-kit";
+import { getUiText } from "@/lib/glossary";
 
 interface ContextualMeaningSectionProps {
   /** The contextual meanings object from TarotCard */
@@ -16,30 +17,11 @@ interface ContextualMeaningSectionProps {
   language: SupportedLanguage;
 }
 
-const contextLabels: Record<
-  keyof TarotCardContextualMeanings,
-  { en: string; zh: string; icon: string }
-> = {
-  love: {
-    en: "Love & Relationships",
-    zh: "愛情",
-    icon: "💕",
-  },
-  work: {
-    en: "Work & Career",
-    zh: "工作",
-    icon: "💼",
-  },
-  interpersonal: {
-    en: "Interpersonal",
-    zh: "人際關係",
-    icon: "👥",
-  },
-  others: {
-    en: "Others",
-    zh: "其他",
-    icon: "🌟",
-  },
+const contextIcons: Record<keyof TarotCardContextualMeanings, string> = {
+  love: "💕",
+  work: "💼",
+  interpersonal: "👥",
+  others: "🌟",
 };
 
 /**
@@ -56,6 +38,7 @@ export function ContextualMeaningSection({
     "interpersonal",
     "others",
   ];
+  const text = getUiText(language).details;
 
   return (
     <Stack>
@@ -68,7 +51,7 @@ export function ContextualMeaningSection({
           textAlign: "center",
         }}
       >
-        {language === "en" ? "Contextual Meanings" : "情境意義"}
+        {text.contextsTitle}
       </Typography>
 
       <Stack spacing={0.5}>
@@ -87,8 +70,8 @@ export function ContextualMeaningSection({
                 gap: 1,
               }}
             >
-              <span>{contextLabels[context].icon}</span>
-              <span>{contextLabels[context][language]}</span>
+              <span aria-hidden="true">{contextIcons[context]}</span>
+              <span>{text.contexts[context]}</span>
             </Typography>
             <Box
               sx={{

@@ -1,8 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
-import { getAllCards } from "@cometpisces/tarot-kit";
+import { getAllCards, type SupportedLanguage } from "@cometpisces/tarot-kit";
 import {
   Box,
   Button,
@@ -11,35 +10,36 @@ import {
   Stack,
   Typography,
 } from "@mui/material";
-import { getHomePageText } from "@/lib/glossary";
+import { getUiText } from "@/lib/glossary";
+import { localizedHref } from "@/lib/i18n";
 
-export default function Home() {
-  const searchParams = useSearchParams();
-  const lang = searchParams.get("lang") === "zh" ? "zh" : "en";
-  const text = getHomePageText(lang);
-  const cards = getAllCards();
-  const majorCount = cards.filter((c) => c.arcana === "major").length;
-  const minorCount = cards.filter((c) => c.arcana === "minor").length;
+const cards = getAllCards();
+const majorCount = cards.filter((c) => c.arcana === "major").length;
+const minorCount = cards.filter((c) => c.arcana === "minor").length;
+
+export function HomeView({ language }: { language: SupportedLanguage }) {
+  const text = getUiText(language);
 
   return (
-    <Container maxWidth="xs" sx={{ minHeight: "100vh", py: 4, px: 2.25 }}>
+    <Container maxWidth="xs" sx={{ py: 4, px: 2.25 }}>
       <Stack spacing={3.25}>
         <Box>
           <Typography
             variant="h3"
+            component="h1"
             sx={{
-              fontWeight: lang === "zh" ? 400 : 700,
+              fontWeight: language === "zh" ? 400 : 700,
               fontFamily:
-                lang === "zh"
-                  ? '"WDXL Lubrifont SC", sans-serif'
+                language === "zh"
+                  ? "var(--font-chinese-display)"
                   : "var(--font-display)",
               mb: 0.4,
             }}
           >
-            {text.title}
+            {text.common.appName}
           </Typography>
           <Typography variant="body1" color="text.secondary" sx={{ mt: 1 }}>
-            {text.subtitle}
+            {text.home.subtitle}
           </Typography>
         </Box>
 
@@ -55,31 +55,33 @@ export default function Home() {
           }}
         >
           <Typography variant="body2" color="text.secondary">
-            {lang === "zh"
-              ? `${text.stats} ${cards.length} ${text.cards} - ${majorCount} ${text.major}, ${minorCount} ${text.minor}`
-              : `${cards.length} ${text.stats} - ${majorCount} ${text.major}, ${minorCount} ${text.minor}`}
+            {text.home.stats({
+              total: cards.length,
+              major: majorCount,
+              minor: minorCount,
+            })}
           </Typography>
         </Paper>
 
         <Stack direction="column" spacing={2}>
           <Button
             component={Link}
-            href={`/daily?lang=${lang}`}
+            href={localizedHref(language, "/daily")}
             variant="contained"
             color="primary"
             fullWidth
             sx={{ boxShadow: "0 0 24px rgba(124,108,246,0.35)" }}
           >
-            {text.daily}
+            {text.home.daily}
           </Button>
           <Button
             component={Link}
-            href={`/cards?lang=${lang}`}
+            href={localizedHref(language, "/cards")}
             variant="outlined"
             color="primary"
             fullWidth
           >
-            {text.library}
+            {text.home.library}
           </Button>
         </Stack>
       </Stack>

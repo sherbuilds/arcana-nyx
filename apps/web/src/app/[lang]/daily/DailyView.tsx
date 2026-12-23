@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
 import {
   Box,
   Button,
@@ -30,13 +29,13 @@ import {
 } from "@/lib/storage";
 import { CardDetailsDialog } from "@/components/CardDetailsDialog";
 import ImageDescriptionSection from "@/components/ImageDescriptionSection";
-import { getDailyPageText, getDeckScopeOptions } from "@/lib/glossary";
+import { getDeckScopeOptions, getUiText } from "@/lib/glossary";
 import { DailyDeckGrid } from "./components/DailyDeckGrid";
 import { DailyHistoryPanel } from "./components/DailyHistoryPanel";
 import { DeckScopeSelector } from "./components/DeckScopeSelector";
 import { getOrientationTab, getRandomOrientation } from "./utils";
 
-export default function DailyPage() {
+export function DailyView({ language }: { language: SupportedLanguage }) {
   const [drawnCard, setDrawnCard] = useState<DrawnCard | null>(null);
   const [isDailyLocked, setIsDailyLocked] = useState(false);
   const [deckScope, setDeckScope] = useState<DeckScope>("full");
@@ -49,11 +48,9 @@ export default function DailyPage() {
   const [isMounted, setIsMounted] = useState(false);
   const theme = useTheme();
   const isSmall = useMediaQuery(theme.breakpoints.down("sm"));
-  const searchParams = useSearchParams();
-  const lang: SupportedLanguage =
-    searchParams.get("lang") === "zh" ? "zh" : "en";
-  const text = getDailyPageText(lang);
-  const deckScopeOptions = getDeckScopeOptions(text);
+  const lang = language;
+  const text = getUiText(language).daily;
+  const deckScopeOptions = getDeckScopeOptions(language);
 
   useEffect(() => {
     const storedDailyDraw = loadDailyDraw();
@@ -129,7 +126,11 @@ export default function DailyPage() {
     <Container maxWidth="xs" sx={{ minHeight: "100vh", py: 4, px: 2.25 }}>
       <Stack spacing={3.25}>
         <Box>
-          <Typography variant="h4" sx={{ fontWeight: 700, mb: 0.5 }}>
+          <Typography
+            variant="h4"
+            component="h1"
+            sx={{ fontWeight: 700, mb: 0.5 }}
+          >
             {text.title}
           </Typography>
           <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
@@ -161,7 +162,6 @@ export default function DailyPage() {
             <DailyDeckGrid
               cards={deckCards}
               language={lang}
-              availableCardsLabel={text.cardsAvailable}
               onSelectCard={handleSelectCard}
             />
           </Stack>
@@ -196,7 +196,6 @@ export default function DailyPage() {
           <Stack spacing={3}>
             <ImageDescriptionSection
               drawnCard={drawnCard}
-              text={text}
               language={lang}
               direction="column"
             />
@@ -205,7 +204,6 @@ export default function DailyPage() {
               open={resultOpen}
               card={drawnCard.card}
               orientationTab={orientationTab}
-              text={text}
               language={lang}
               isFullScreen={isSmall}
               onClose={handleCloseResults}

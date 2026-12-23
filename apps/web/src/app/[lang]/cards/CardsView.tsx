@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { useSearchParams } from "next/navigation";
 import {
   Box,
   Container,
@@ -21,7 +20,7 @@ import {
 import { getImagePath } from "@cometpisces/tarot-kit-images";
 import { CardDetailsDialog } from "@/components/CardDetailsDialog";
 import { TarotCardImage } from "@/components/TarotCardImage";
-import { getCardsPageText, type CardsFilterValue } from "@/lib/glossary";
+import { getUiText, type CardsFilterValue } from "@/lib/glossary";
 
 const allCards = getAllCards();
 
@@ -48,14 +47,12 @@ const suitColors = {
   },
 } as const;
 
-export default function CardsPage() {
+export function CardsView({ language }: { language: SupportedLanguage }) {
   const [filter, setFilter] = useState<CardsFilterValue>("all");
   const [selectedCard, setSelectedCard] = useState<TarotCard | null>(null);
   const [orientationTab, setOrientationTab] = useState<0 | 1>(0);
-  const searchParams = useSearchParams();
-  const lang: SupportedLanguage =
-    searchParams.get("lang") === "zh" ? "zh" : "en";
-  const text = getCardsPageText(lang);
+  const lang = language;
+  const text = getUiText(language).cards;
 
   const displayed = allCards.filter((card) => {
     if (filter === "all") return true;
@@ -67,11 +64,15 @@ export default function CardsPage() {
     <Container maxWidth="xs" sx={{ py: 4, px: 2.25 }}>
       <Stack spacing={3.25}>
         <Box>
-          <Typography variant="h4" sx={{ fontWeight: 700, mb: 0.5 }}>
+          <Typography
+            variant="h4"
+            component="h1"
+            sx={{ fontWeight: 700, mb: 0.5 }}
+          >
             {text.title}
           </Typography>
           <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
-            {displayed.length} {text.cards}
+            {text.cardCount(displayed.length)}
           </Typography>
         </Box>
 
@@ -83,6 +84,7 @@ export default function CardsPage() {
               if (v !== null) setFilter(v);
             }}
             size="small"
+            aria-label={text.filterLabel}
             sx={{
               width: "100%",
               display: "flex",
@@ -98,7 +100,7 @@ export default function CardsPage() {
               },
             }}
           >
-            {Object.entries(text.labels).map(([value, label]) => (
+            {Object.entries(text.filters).map(([value, label]) => (
               <ToggleButton key={value} value={value}>
                 {label}
               </ToggleButton>
@@ -161,10 +163,8 @@ export default function CardsPage() {
                       }}
                     >
                       {card.arcana === "major"
-                        ? text.labels.major
-                        : (text.labels[
-                            (card.suit ?? "all") as keyof typeof text.labels
-                          ] ?? "")}
+                        ? text.filters.major
+                        : text.filters[card.suit ?? "all"]}
                     </Typography>
                   </Box>
                 </Paper>
@@ -178,7 +178,6 @@ export default function CardsPage() {
             open={!!selectedCard}
             card={selectedCard}
             orientationTab={orientationTab}
-            text={text}
             language={lang}
             onClose={() => {
               setSelectedCard(null);
