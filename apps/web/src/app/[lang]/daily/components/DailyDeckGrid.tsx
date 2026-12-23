@@ -4,6 +4,11 @@ import Image from "next/image";
 import { Box, Typography } from "@mui/material";
 import type { SupportedLanguage, TarotCard } from "@cometpisces/tarot-kit";
 import { getUiText } from "@/lib/glossary";
+import {
+  CARD_ASPECT_RATIO,
+  CARD_BACK_IMAGE,
+  cardFocusRing,
+} from "@/lib/cardImages";
 
 interface DailyDeckGridProps {
   cards: TarotCard[];
@@ -43,11 +48,13 @@ export function DailyDeckGrid({
               overflow: "hidden",
               cursor: "pointer",
               position: "relative",
-              aspectRatio: "0.63",
+              aspectRatio: CARD_ASPECT_RATIO,
               boxShadow:
                 "0 10px 24px rgba(0,0,0,0.32), 0 0 18px rgba(139,124,246,0.16)",
               transition: "transform 200ms ease, box-shadow 200ms ease",
               background: "transparent",
+              "&:focus-visible": cardFocusRing,
+              "@media (prefers-reduced-motion: reduce)": { transition: "none" },
               "&:hover": {
                 transform: "translateY(-4px)",
                 boxShadow:
@@ -56,7 +63,7 @@ export function DailyDeckGrid({
             }}
           >
             <Image
-              src="/images/arcananyx-tarotlight.png"
+              src={CARD_BACK_IMAGE}
               alt=""
               fill
               sizes="(max-width: 430px) 17vw, 72px"

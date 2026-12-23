@@ -3,13 +3,15 @@
 import { useState } from "react";
 import {
   Box,
+  ButtonBase,
   Container,
   Grid,
-  Paper,
   Stack,
   ToggleButton,
   ToggleButtonGroup,
   Typography,
+  useMediaQuery,
+  useTheme,
 } from "@mui/material";
 import {
   getAllCards,
@@ -17,9 +19,9 @@ import {
   type SupportedLanguage,
   type TarotCard,
 } from "@cometpisces/tarot-kit";
-import { getImagePath } from "@cometpisces/tarot-kit-images";
 import { CardDetailsDialog } from "@/components/CardDetailsDialog";
 import { TarotCardImage } from "@/components/TarotCardImage";
+import { cardFocusRing, getCardImageUrl } from "@/lib/cardImages";
 import { getUiText, type CardsFilterValue } from "@/lib/glossary";
 
 const allCards = getAllCards();
@@ -52,6 +54,8 @@ export function CardsView({ language }: { language: SupportedLanguage }) {
   const [selectedCard, setSelectedCard] = useState<TarotCard | null>(null);
   const [orientationTab, setOrientationTab] = useState<0 | 1>(0);
   const lang = language;
+  const theme = useTheme();
+  const isSmall = useMediaQuery(theme.breakpoints.down("sm"));
   const text = getUiText(language).cards;
 
   const displayed = allCards.filter((card) => {
@@ -110,26 +114,21 @@ export function CardsView({ language }: { language: SupportedLanguage }) {
 
         <Grid container spacing={1.8}>
           {displayed.map((card) => {
-            const suitKey =
-              card.arcana === "major"
-                ? "major"
-                : ((card.suit ?? "wands") as
-                    | "wands"
-                    | "cups"
-                    | "swords"
-                    | "pentacles");
-            const suitTone = suitColors[suitKey];
+            const suitTone = suitColors[card.suit ?? "major"];
+            const name = getLocalizedText(card.name, lang);
 
             return (
               <Grid key={card.id} size={{ xs: 6 }}>
-                <Paper
-                  elevation={0}
+                <ButtonBase
                   onClick={() => setSelectedCard(card)}
+                  aria-label={text.openCard(name)}
+                  focusRipple
                   sx={{
-                    bgcolor: "transparent",
-                    border: 0,
-                    position: "relative",
-                    cursor: "pointer",
+                    display: "block",
+                    width: "100%",
+                    textAlign: "left",
+                    borderRadius: 1,
+                    "&.Mui-focusVisible": cardFocusRing,
                   }}
                 >
                   <Box
@@ -142,8 +141,8 @@ export function CardsView({ language }: { language: SupportedLanguage }) {
                     }}
                   >
                     <TarotCardImage
-                      imageUrl={`/images/rider-waite/${getImagePath(card.id)}`}
-                      alt={getLocalizedText(card.name, lang)}
+                      imageUrl={getCardImageUrl(card.id)}
+                      alt=""
                       glowColor={suitTone.glow}
                       maxWidth="100%"
                     />
@@ -153,7 +152,7 @@ export function CardsView({ language }: { language: SupportedLanguage }) {
                       variant="body2"
                       sx={{ fontWeight: 500, lineHeight: 1.3 }}
                     >
-                      {getLocalizedText(card.name, lang)}
+                      {name}
                     </Typography>
                     <Typography
                       variant="caption"
@@ -167,7 +166,7 @@ export function CardsView({ language }: { language: SupportedLanguage }) {
                         : text.filters[card.suit ?? "all"]}
                     </Typography>
                   </Box>
-                </Paper>
+                </ButtonBase>
               </Grid>
             );
           })}
@@ -179,6 +178,7 @@ export function CardsView({ language }: { language: SupportedLanguage }) {
             card={selectedCard}
             orientationTab={orientationTab}
             language={lang}
+            isFullScreen={isSmall}
             onClose={() => {
               setSelectedCard(null);
               setOrientationTab(0);

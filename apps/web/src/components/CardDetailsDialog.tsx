@@ -49,7 +49,8 @@ export function CardDetailsDialog({
             backgroundImage:
               "radial-gradient(circle at top, rgba(139,124,246,0.14), transparent 38%)",
             maxHeight: isFullScreen ? "88vh" : "90vh",
-            borderRadius: "54px 54px 0 0",
+            // Bottom sheet on phones; a normal rounded dialog elsewhere.
+            borderRadius: isFullScreen ? "28px 28px 0 0" : 4,
             overflow: "hidden",
             border: "1px solid rgba(255,255,255,0.08)",
             boxShadow: "0 24px 80px rgba(0,0,0,0.65)",

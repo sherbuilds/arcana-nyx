@@ -2,6 +2,7 @@
 
 import { Box, BoxProps } from "@mui/material";
 import Image from "next/image";
+import { CARD_ASPECT_RATIO } from "@/lib/cardImages";
 
 interface TarotCardImageProps extends Omit<BoxProps, "children"> {
   /** Image URL */
@@ -19,8 +20,8 @@ interface TarotCardImageProps extends Omit<BoxProps, "children"> {
 }
 
 /**
- * TarotCardImage component with proper 70×120mm aspect ratio (1.714:1)
- * and support for reversed card rotation.
+ * Tarot card face at the Rider-Waite image proportions, with support for
+ * reversed card rotation.
  */
 export function TarotCardImage({
   imageUrl,
@@ -34,13 +35,10 @@ export function TarotCardImage({
 }: TarotCardImageProps) {
   return (
     <Box
-      sx={{
-        position: "relative",
-        width: "100%",
-        maxWidth,
-        mx: "auto",
-        ...sx,
-      }}
+      sx={[
+        { position: "relative", width: "100%", maxWidth, mx: "auto" },
+        ...(Array.isArray(sx) ? sx : [sx]),
+      ]}
       {...boxProps}
     >
       {/* Glow effect layer */}
@@ -65,8 +63,7 @@ export function TarotCardImage({
         sx={{
           position: "relative",
           width: "100%",
-          // 70mm × 120mm = 171.4% padding-top (height/width ratio)
-          aspectRatio: "70 / 120",
+          aspectRatio: CARD_ASPECT_RATIO,
           borderRadius: 0.5,
           overflow: "hidden",
           boxShadow:
@@ -87,6 +84,7 @@ export function TarotCardImage({
             height: "100%",
             transform: isReversed ? "rotate(180deg)" : "none",
             transition: "transform 400ms ease-in-out",
+            "@media (prefers-reduced-motion: reduce)": { transition: "none" },
           }}
         >
           <Image

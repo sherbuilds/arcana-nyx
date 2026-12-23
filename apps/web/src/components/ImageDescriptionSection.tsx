@@ -1,6 +1,5 @@
 "use client";
 
-import { getImagePath } from "@cometpisces/tarot-kit-images";
 import { Box, Stack, Typography } from "@mui/material";
 import type {
   CardOrientation,
@@ -10,6 +9,7 @@ import type {
 import { getLocalizedText } from "@cometpisces/tarot-kit";
 
 import { TarotCardImage } from "@/components/TarotCardImage";
+import { getCardImageUrl } from "@/lib/cardImages";
 import { getOrientationLabel, getUiText } from "@/lib/glossary";
 import OrientationChip from "./OrientationChip";
 
@@ -74,7 +74,7 @@ export default function ImageDescriptionSection({
           }}
         >
           <TarotCardImage
-            imageUrl={`/images/rider-waite/${getImagePath(card.id)}`}
+            imageUrl={getCardImageUrl(card.id)}
             alt={getLocalizedText(card.name, language)}
             isReversed={activeOrientation === "reversed"}
             glowColor="rgba(139,124,246,0.24)"
