@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit",
     "postinstall": "node scripts/copy-card-images.mjs",
     "predev": "node scripts/copy-card-images.mjs",
-    "prebuild": "node scripts/copy-card-images.mjs",
+    "prebuild": "pnpm --filter \"web^...\" build && node scripts/copy-card-images.mjs",
     "test": "vitest run"
   },
   "dependencies": {
