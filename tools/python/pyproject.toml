@@ -1,11 +1,7 @@
 [project]
 name = "arcana-nyx-tools"
 version = "0.1.0"
-description = "Python tools for validating and preparing tarot data"
+description = "Font subsetting for the Arcana Nyx web app"
 requires-python = ">=3.11"
 
-dependencies = []
-
-[project.optional-dependencies]
-dev = ["pytest>=8.0"]
-fonts = ["fonttools>=4.50", "brotli>=1.1"]
+dependencies = ["fonttools>=4.50", "brotli>=1.1"]
