@@ -53,7 +53,7 @@ export function TarotCardImage({
             transform: "translate(-50%, -50%)",
             width: "150%",
             height: "90%",
-            background: `radial-gradient(circle, ${glowColor}40, transparent 70%)`,
+            background: `radial-gradient(circle, ${glowColor}, transparent 70%)`,
             zIndex: 0,
             pointerEvents: "none",
           }}

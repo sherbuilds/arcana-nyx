@@ -34,7 +34,7 @@ import { getDailyPageText, getDeckScopeOptions } from "@/lib/glossary";
 import { DailyDeckGrid } from "./components/DailyDeckGrid";
 import { DailyHistoryPanel } from "./components/DailyHistoryPanel";
 import { DeckScopeSelector } from "./components/DeckScopeSelector";
-import { getRandomOrientation } from "./utils";
+import { getOrientationTab, getRandomOrientation } from "./utils";
 
 export default function DailyPage() {
   const [drawnCard, setDrawnCard] = useState<DrawnCard | null>(null);
@@ -63,6 +63,7 @@ export default function DailyPage() {
 
     if (storedDailyDraw) {
       setDrawnCard(storedDailyDraw.card);
+      setOrientationTab(getOrientationTab(storedDailyDraw.card.orientation));
       setResultOpen(true);
       setIsDailyLocked(true);
       setDeckCards([]);
@@ -80,6 +81,7 @@ export default function DailyPage() {
     };
 
     setDrawnCard(nextCard);
+    setOrientationTab(getOrientationTab(nextCard.orientation));
     setResultOpen(true);
     setIsDailyLocked(true);
     setDeckCards((currentDeck) =>
@@ -98,12 +100,14 @@ export default function DailyPage() {
   };
 
   const handleOpenResults = () => {
+    if (drawnCard) {
+      setOrientationTab(getOrientationTab(drawnCard.orientation));
+    }
     setResultOpen(true);
   };
 
   const handleCloseResults = () => {
     setResultOpen(false);
-    setOrientationTab(0);
   };
 
   const handleShuffleDeck = () => {

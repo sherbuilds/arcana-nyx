@@ -10,7 +10,13 @@ export interface DailyHistoryRecord {
   deckScope: "full" | "major" | "minor";
 }
 
-export const getTodayKey = (): string => new Date().toISOString().slice(0, 10);
+// Use the user's local calendar date (not UTC) so the daily draw resets at local midnight.
+export const getTodayKey = (): string => {
+  const now = new Date();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  return `${now.getFullYear()}-${month}-${day}`;
+};
 
 export const saveDailyDraw = (
   draw: DrawnCard,

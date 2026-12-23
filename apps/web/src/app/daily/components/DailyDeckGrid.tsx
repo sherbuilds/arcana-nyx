@@ -2,11 +2,18 @@
 
 import Image from "next/image";
 import { Box, Typography } from "@mui/material";
-import {
-  getLocalizedText,
-  type SupportedLanguage,
-  type TarotCard,
-} from "@cometpisces/tarot-kit";
+import type { SupportedLanguage, TarotCard } from "@cometpisces/tarot-kit";
+
+// Face-down cards must not reveal their identity (alt text, tooltips, screen readers).
+function getFaceDownLabel(
+  position: number,
+  total: number,
+  language: SupportedLanguage,
+): string {
+  return language === "zh"
+    ? `背面朝上的牌，第 ${position} 張，共 ${total} 張`
+    : `Face-down card ${position} of ${total}`;
+}
 
 interface DailyDeckGridProps {
   cards: TarotCard[];
@@ -33,11 +40,12 @@ export function DailyDeckGrid({
           pr: 0.5,
         }}
       >
-        {cards.map((card) => (
+        {cards.map((card, index) => (
           <Box
             key={card.id}
             component="button"
             onClick={() => onSelectCard(card)}
+            aria-label={getFaceDownLabel(index + 1, cards.length, language)}
             sx={{
               border: "none",
               p: 0,
@@ -59,7 +67,7 @@ export function DailyDeckGrid({
           >
             <Image
               src="/images/arcananyx-tarotlight.png"
-              alt={getLocalizedText(card.name, language)}
+              alt=""
               fill
               sizes="(max-width: 768px) 25vw, 100px"
               style={{ objectFit: "cover" }}
