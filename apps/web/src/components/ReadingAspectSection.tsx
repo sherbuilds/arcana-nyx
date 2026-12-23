@@ -40,7 +40,7 @@ export function ReadingAspectSection({
         variant="h5"
         sx={{
           mb: 1,
-          fontFamily: 'var(--font-display), "Cinzel", serif',
+          fontFamily: "var(--font-display)",
           color: "secondary.main",
           textAlign: "center",
         }}

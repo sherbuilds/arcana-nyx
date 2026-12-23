@@ -6,6 +6,7 @@ import { BottomNav } from "../BottomNav";
 import { Providers } from "../providers";
 import { getUiText } from "@/lib/glossary";
 import { HTML_LANG, LANGUAGES, isSupportedLanguage } from "@/lib/i18n";
+import { fontVariables } from "@/theme/fonts";
 import "../../theme/fonts.css";
 
 // Only /en and /zh exist; anything else is a 404.
@@ -40,7 +41,7 @@ export default async function RootLayout({
   }
 
   return (
-    <html lang={HTML_LANG[lang]}>
+    <html lang={HTML_LANG[lang]} className={fontVariables}>
       <body
         style={{
           margin: 0,

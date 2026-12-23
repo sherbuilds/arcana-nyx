@@ -94,7 +94,7 @@ export default function ImageDescriptionSection({
           <Typography
             variant="h6"
             sx={{
-              fontFamily: 'var(--font-display), "Cinzel", serif',
+              fontFamily: "var(--font-display)",
               color: "primary.light",
             }}
           >

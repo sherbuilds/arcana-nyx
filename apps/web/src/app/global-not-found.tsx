@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getUiText } from "@/lib/glossary";
 import { LANGUAGES, localizedHref } from "@/lib/i18n";
+import { fontVariables } from "@/theme/fonts";
 import "../theme/fonts.css";
 
 export const metadata: Metadata = {
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
 // current language, so it shows both.
 export default function GlobalNotFound() {
   return (
-    <html lang="en">
+    <html lang="en" className={fontVariables}>
       <body
         style={{
           margin: 0,

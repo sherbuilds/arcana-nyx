@@ -8,3 +8,4 @@ dependencies = []
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]
+fonts = ["fonttools>=4.50", "brotli>=1.1"]
