@@ -9,16 +9,20 @@ import {
 import type { DailyHistoryRecord } from "@/lib/storage";
 import { getOrientationLabel } from "@/lib/glossary";
 
+const HISTORY_LIMIT = 7;
+
 interface DailyHistoryPanelProps {
   records: DailyHistoryRecord[];
   language: SupportedLanguage;
   title: string;
+  emptyLabel: string;
 }
 
 export function DailyHistoryPanel({
   records,
   language,
   title,
+  emptyLabel,
 }: DailyHistoryPanelProps) {
   return (
     <Paper
@@ -29,11 +33,20 @@ export function DailyHistoryPanel({
         border: "1px solid rgba(255,255,255,0.08)",
       }}
     >
-      <Typography variant="subtitle2" sx={{ mb: 1, fontWeight: 700 }}>
+      <Typography
+        variant="subtitle2"
+        component="h2"
+        sx={{ mb: 1, fontWeight: 700 }}
+      >
         {title}
       </Typography>
+      {records.length === 0 && (
+        <Typography variant="body2" color="text.secondary">
+          {emptyLabel}
+        </Typography>
+      )}
       <Stack spacing={1}>
-        {records.slice(0, 3).map((record) => {
+        {records.slice(0, HISTORY_LIMIT).map((record) => {
           const card = getCardById(record.cardId);
           if (!card) {
             return null;

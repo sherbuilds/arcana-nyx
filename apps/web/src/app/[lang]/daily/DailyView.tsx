@@ -13,6 +13,7 @@ import {
 import {
   getAllCards,
   getDeckByScope,
+  getRandomOrientation,
   shuffleCards,
   type DeckScope,
   type DrawnCard,
@@ -21,7 +22,6 @@ import {
 } from "@cometpisces/tarot-kit";
 import {
   clearDailyDraw,
-  getTodayKey,
   loadDailyDraw,
   loadDailyHistory,
   saveDailyDraw,
@@ -33,42 +33,44 @@ import { getDeckScopeOptions, getUiText } from "@/lib/glossary";
 import { DailyDeckGrid } from "./components/DailyDeckGrid";
 import { DailyHistoryPanel } from "./components/DailyHistoryPanel";
 import { DeckScopeSelector } from "./components/DeckScopeSelector";
-import { getOrientationTab, getRandomOrientation } from "./utils";
+import { getOrientationTab } from "./utils";
+
+// Reset exists to test the daily lock locally; users get one draw per day.
+const SHOW_RESET = process.env.NODE_ENV === "development";
 
 export function DailyView({ language }: { language: SupportedLanguage }) {
   const [drawnCard, setDrawnCard] = useState<DrawnCard | null>(null);
-  const [isDailyLocked, setIsDailyLocked] = useState(false);
   const [deckScope, setDeckScope] = useState<DeckScope>("full");
-  const [deckCards, setDeckCards] = useState<TarotCard[]>(() =>
-    getDeckByScope(getAllCards(), "full", true),
-  );
+  const [deckCards, setDeckCards] = useState<TarotCard[]>([]);
   const [resultOpen, setResultOpen] = useState(false);
   const [orientationTab, setOrientationTab] = useState(0);
   const [dailyHistory, setDailyHistory] = useState<DailyHistoryRecord[]>([]);
+  // Today's draw lives in localStorage, so nothing below the header renders
+  // until it has been read (avoids flashing the deck before a saved draw).
   const [isMounted, setIsMounted] = useState(false);
   const theme = useTheme();
   const isSmall = useMediaQuery(theme.breakpoints.down("sm"));
-  const lang = language;
   const text = getUiText(language).daily;
   const deckScopeOptions = getDeckScopeOptions(language);
 
   useEffect(() => {
     const storedDailyDraw = loadDailyDraw();
 
-    setIsMounted(true); // eslint-disable-line react-hooks/set-state-in-effect
+    /* eslint-disable react-hooks/set-state-in-effect -- one-time read of localStorage after mount */
     setDailyHistory(loadDailyHistory());
-
     if (storedDailyDraw) {
       setDrawnCard(storedDailyDraw.card);
       setOrientationTab(getOrientationTab(storedDailyDraw.card.orientation));
       setResultOpen(true);
-      setIsDailyLocked(true);
-      setDeckCards([]);
+    } else {
+      setDeckCards(getDeckByScope(getAllCards(), "full", true));
     }
+    setIsMounted(true);
+    /* eslint-enable react-hooks/set-state-in-effect */
   }, []);
 
   const handleSelectCard = (card: TarotCard) => {
-    if (isDailyLocked || drawnCard) {
+    if (drawnCard) {
       return;
     }
 
@@ -80,20 +82,13 @@ export function DailyView({ language }: { language: SupportedLanguage }) {
     setDrawnCard(nextCard);
     setOrientationTab(getOrientationTab(nextCard.orientation));
     setResultOpen(true);
-    setIsDailyLocked(true);
-    setDeckCards((currentDeck) =>
-      currentDeck.filter((item) => item.id !== card.id),
-    );
-    saveDailyDraw(nextCard, deckScope);
-    setDailyHistory((current) => [
-      {
-        date: getTodayKey(),
-        cardId: nextCard.card.id,
-        orientation: nextCard.orientation,
-        deckScope,
-      },
-      ...current.filter((item) => item.date !== getTodayKey()),
-    ]);
+    setDeckCards([]);
+    setDailyHistory(saveDailyDraw(nextCard, deckScope));
+  };
+
+  const handleSelectScope = (scope: DeckScope) => {
+    setDeckScope(scope);
+    setDeckCards(getDeckByScope(getAllCards(), scope, true));
   };
 
   const handleOpenResults = () => {
@@ -103,27 +98,15 @@ export function DailyView({ language }: { language: SupportedLanguage }) {
     setResultOpen(true);
   };
 
-  const handleCloseResults = () => {
-    setResultOpen(false);
-  };
-
-  const handleShuffleDeck = () => {
-    if (isDailyLocked || drawnCard) {
-      return;
-    }
-
-    setDeckCards((currentDeck) => shuffleCards(currentDeck));
-  };
-
   const handleClear = () => {
     clearDailyDraw();
     setDrawnCard(null);
-    setIsDailyLocked(false);
+    setResultOpen(false);
     setDeckCards(getDeckByScope(getAllCards(), deckScope, true));
   };
 
   return (
-    <Container maxWidth="xs" sx={{ minHeight: "100vh", py: 4, px: 2.25 }}>
+    <Container maxWidth="xs" sx={{ py: 4, px: 2.25 }}>
       <Stack spacing={3.25}>
         <Box>
           <Typography
@@ -138,65 +121,48 @@ export function DailyView({ language }: { language: SupportedLanguage }) {
           </Typography>
         </Box>
 
-        {/* Card deck picker (shown when no card is drawn) */}
-        {!drawnCard && (
+        {/* Card deck picker (shown until today's card is drawn) */}
+        {isMounted && !drawnCard && (
           <Stack spacing={2}>
             <DeckScopeSelector
               options={deckScopeOptions}
               selectedScope={deckScope}
-              disabled={isDailyLocked}
-              canShuffle={!isDailyLocked && deckCards.length > 0}
+              canShuffle={deckCards.length > 0}
               deckHint={text.deckHint}
               shuffleLabel={text.shuffle}
-              onSelectScope={(scope) => {
-                if (isDailyLocked) {
-                  return;
-                }
-
-                setDeckScope(scope);
-                setDeckCards(getDeckByScope(getAllCards(), scope, true));
-              }}
-              onShuffle={handleShuffleDeck}
+              onSelectScope={handleSelectScope}
+              onShuffle={() => setDeckCards(shuffleCards)}
             />
 
             <DailyDeckGrid
               cards={deckCards}
-              language={lang}
+              language={language}
               onSelectCard={handleSelectCard}
             />
           </Stack>
         )}
 
-        {isMounted && dailyHistory.length > 0 && !drawnCard && (
-          <DailyHistoryPanel
-            records={dailyHistory}
-            language={lang}
-            title={text.historyTitle}
-          />
-        )}
-
-        {/* Action buttons (shown when card is drawn) */}
-        {drawnCard && (
-          <Stack direction="row" spacing={1.25}>
-            <Button
-              variant="contained"
-              color="primary"
-              onClick={handleOpenResults}
-            >
-              {text.viewDetails}
-            </Button>
-            <Button variant="outlined" onClick={handleClear}>
-              {text.reset}
-            </Button>
-          </Stack>
-        )}
-
-        {/* Drawn card summary */}
+        {/* Today's card */}
         {drawnCard && (
           <Stack spacing={3}>
+            <Stack direction="row" spacing={1.25}>
+              <Button
+                variant="contained"
+                color="primary"
+                onClick={handleOpenResults}
+              >
+                {text.viewDetails}
+              </Button>
+              {SHOW_RESET && (
+                <Button variant="outlined" onClick={handleClear}>
+                  {text.reset}
+                </Button>
+              )}
+            </Stack>
+
             <ImageDescriptionSection
               drawnCard={drawnCard}
-              language={lang}
+              language={language}
               direction="column"
             />
 
@@ -204,12 +170,21 @@ export function DailyView({ language }: { language: SupportedLanguage }) {
               open={resultOpen}
               card={drawnCard.card}
               orientationTab={orientationTab}
-              language={lang}
+              language={language}
               isFullScreen={isSmall}
-              onClose={handleCloseResults}
+              onClose={() => setResultOpen(false)}
               onOrientationChange={setOrientationTab}
             />
           </Stack>
+        )}
+
+        {isMounted && (
+          <DailyHistoryPanel
+            records={dailyHistory}
+            language={language}
+            title={text.historyTitle}
+            emptyLabel={text.historyEmpty}
+          />
         )}
       </Stack>
     </Container>

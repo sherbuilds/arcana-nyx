@@ -7,7 +7,7 @@ import { CardOrientation, DeckScope, DrawnCard } from "../types/card.js";
  * Return a random orientation for a drawn card.
  * @returns {'upright'|'reversed'} randomly chosen orientation
  */
-const getRandomOrientation = (): CardOrientation =>
+export const getRandomOrientation = (): CardOrientation =>
   Math.random() < 0.5 ? "upright" : "reversed";
 
 /**

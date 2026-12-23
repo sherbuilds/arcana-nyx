@@ -7,7 +7,6 @@ import type { DeckScopeOption } from "@/lib/glossary";
 interface DeckScopeSelectorProps {
   options: DeckScopeOption[];
   selectedScope: DeckScope;
-  disabled: boolean;
   canShuffle: boolean;
   deckHint: string;
   shuffleLabel: string;
@@ -18,7 +17,6 @@ interface DeckScopeSelectorProps {
 export function DeckScopeSelector({
   options,
   selectedScope,
-  disabled,
   canShuffle,
   deckHint,
   shuffleLabel,
@@ -34,7 +32,6 @@ export function DeckScopeSelector({
             variant={selectedScope === option.value ? "contained" : "outlined"}
             size="small"
             onClick={() => onSelectScope(option.value)}
-            disabled={disabled}
             sx={{ borderRadius: 999 }}
           >
             {option.label}

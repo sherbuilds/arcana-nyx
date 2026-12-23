@@ -23,11 +23,10 @@ export function DailyDeckGrid({
       <Box
         sx={{
           display: "grid",
-          gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
-          gap: 1,
-          maxHeight: 360,
-          overflowY: "auto",
-          pr: 0.5,
+          // Six columns keeps the full 78-card deck to about one screen of
+          // page scroll, without a second scroll area inside the page.
+          gridTemplateColumns: "repeat(6, minmax(0, 1fr))",
+          gap: 0.75,
         }}
       >
         {cards.map((card, index) => (
@@ -60,7 +59,7 @@ export function DailyDeckGrid({
               src="/images/arcananyx-tarotlight.png"
               alt=""
               fill
-              sizes="(max-width: 768px) 25vw, 100px"
+              sizes="(max-width: 430px) 17vw, 72px"
               style={{ objectFit: "cover" }}
             />
           </Box>

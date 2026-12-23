@@ -25,6 +25,7 @@ export {
   getDeckByScope,
   shuffleCards,
   getCardMeaning,
+  getRandomOrientation,
 } from "./helpers/draw.js";
 export { validateUniqueCardIds } from "./helpers/validate.js";
 
