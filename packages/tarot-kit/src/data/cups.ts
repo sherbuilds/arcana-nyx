@@ -1366,7 +1366,7 @@ export const cupsCards: TarotCard[] = [
         zh: "帶著浪漫理想靠近目標：以溫柔、理想與感情推動事情前進。這張牌暗示告白、邀約、創作靈感與浪漫的行動。",
       },
       reversed: {
-          en: "Immersed in fantasy and lacking real action. Too much indulgence in dreams or emotion leaves too little follow-through. It may also suggest indecision, sweet talk, or unreliable promises.",
+        en: "Immersed in fantasy and lacking real action. Too much indulgence in dreams or emotion leaves too little follow-through. It may also suggest indecision, sweet talk, or unreliable promises.",
         zh: "沉溺幻想而缺乏實際行動：過度沉溺於幻想或情緒，導致缺乏現實行動。也可能表示優柔寡斷、甜言蜜語或不可靠的承諾。",
       },
     },

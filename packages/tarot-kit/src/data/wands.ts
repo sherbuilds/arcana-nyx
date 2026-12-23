@@ -1109,7 +1109,7 @@ export const wandsCards: TarotCard[] = [
     suit: "wands",
     number: 10,
     description: {
-      en: "The card shows a man carrying many wands in his arms, and from his posture one can even feel an attachment that says, \"I absolutely will not let go.\" This card presents a choice: what should be held onto, and what should be released.",
+      en: 'The card shows a man carrying many wands in his arms, and from his posture one can even feel an attachment that says, "I absolutely will not let go." This card presents a choice: what should be held onto, and what should be released.',
       zh: "牌面上的是懷抱著好幾根權杖的男人身影，從他的姿態甚至能感覺到一股「絕對不放手」的執著。這張牌會拋出選擇，告訴你什麼該掌握住，什麼應該放手。",
     },
     coreKeyword: {

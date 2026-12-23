@@ -361,7 +361,7 @@ export const swordsCards: TarotCard[] = [
           zh: "接受事實/只要接受痛楚就能逐漸好轉/裁縫/服裝相關/外科手術",
         },
         reversed: {
-          en: "Fantasy breeding more fantasy / The prejudice that \"only I\" suffer / Unreasonable circumstances / Separation from important people",
+          en: 'Fantasy breeding more fantasy / The prejudice that "only I" suffer / Unreasonable circumstances / Separation from important people',
           zh: "妄想會衍生妄想/認為「只有自己」的偏見/不合理的境遇/與重要的人分離",
         },
       },
@@ -386,11 +386,11 @@ export const swordsCards: TarotCard[] = [
     },
     meaning: {
       upright: {
-        en: "Quiet rest and regrouping: The upright position expresses \"resting.\" Things tend to slow down. However, during this period you also gain time for reflection.",
+        en: 'Quiet rest and regrouping: The upright position expresses "resting." Things tend to slow down. However, during this period you also gain time for reflection.',
         zh: "安靜休息調整態勢：正位是「休養中」的表現，事物有減速的傾向。不過在這段期間也獲得了思考的時間。",
       },
       reversed: {
-        en: "Preparing to start again: The reversed position indicates \"recovery is complete.\" Rest has ended, you are awakening, and moving toward a fresh start.",
+        en: 'Preparing to start again: The reversed position indicates "recovery is complete." Rest has ended, you are awakening, and moving toward a fresh start.',
         zh: "做好準備再次啟動：逆位是「修復完成」的表現。可認為是休息時間結束，迎向甦醒的時刻，並邁向重新啟動的階段。",
       },
     },
@@ -996,7 +996,7 @@ export const swordsCards: TarotCard[] = [
     },
     meaning: {
       upright: {
-        en: "Hopelessness that cannot be undone: Showing strong regret, continuously thinking \"if only I had done this differently,\" blaming yourself and unable to see what's around you.",
+        en: 'Hopelessness that cannot be undone: Showing strong regret, continuously thinking "if only I had done this differently," blaming yourself and unable to see what\'s around you.',
         zh: "無法挽回的絕望：表現出強烈的後悔，「如果那時候這麼做就好了」一個勁兒地想著這件事，持續自責而看不見周圍。",
       },
       reversed: {
@@ -1173,7 +1173,7 @@ export const swordsCards: TarotCard[] = [
           zh: "狀態不會繼續惡化，可以放心/想法一轉，脫胎換骨",
         },
         reversed: {
-          en: "Stop complaining / Leave the \"victim\" role",
+          en: 'Stop complaining / Leave the "victim" role',
           zh: "別再繼續抱怨/脫離「受害者」角色",
         },
       },
@@ -1484,7 +1484,7 @@ export const swordsCards: TarotCard[] = [
     },
     meaning: {
       upright: {
-        en: "Earning admiration through correct words and actions: When believing something \"should be done this way,\" implementing it without hesitation. Not being arrogant, considering others' circumstances when speaking, thus earning approval.",
+        en: 'Earning admiration through correct words and actions: When believing something "should be done this way," implementing it without hesitation. Not being arrogant, considering others\' circumstances when speaking, thus earning approval.',
         zh: "以正確的言行舉止令人敬佩：認為「應該這麼做」時，就會毫不迷惘地貫徹意志。不會自命不凡，在發言時也會考慮到他人處境，因此能獲得周遭的贊同。",
       },
       reversed: {
