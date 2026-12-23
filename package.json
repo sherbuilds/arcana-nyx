@@ -5,12 +5,13 @@
   "scripts": {
     "dev": "pnpm --filter web dev",
     "build": "pnpm -r --if-present build",
-    "check": "pnpm format:check && pnpm build && pnpm lint && pnpm typecheck",
+    "check": "pnpm format:check && pnpm build && pnpm lint && pnpm typecheck && pnpm test",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "pnpm --filter web lint",
     "prepare": "husky",
-    "typecheck": "pnpm -r --if-present typecheck"
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test": "pnpm -r --if-present test"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
@@ -21,7 +22,8 @@
   "devDependencies": {
     "husky": "^9.1.7",
     "lint-staged": "^17.0.8",
-    "prettier": "^3.8.4"
+    "prettier": "^3.8.4",
+    "vitest": "^5.1.2"
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx,mjs,cjs,json,md,css}": "prettier --write",

@@ -18,7 +18,7 @@
   "scripts": {
     "build": "tsc",
     "export:json": "node dist/scripts/export-json.js",
-    "test": "echo \"no tests yet\"",
+    "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
