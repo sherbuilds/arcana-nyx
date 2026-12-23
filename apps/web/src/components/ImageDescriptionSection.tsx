@@ -1,23 +1,21 @@
 "use client";
 
-import { getImagePath } from "@cometpisces/tarot-kit-images";
 import { Box, Stack, Typography } from "@mui/material";
 import type {
   CardOrientation,
   DrawnCard,
   SupportedLanguage,
-  LocalizedText,
 } from "@cometpisces/tarot-kit";
 import { getLocalizedText } from "@cometpisces/tarot-kit";
 
 import { TarotCardImage } from "@/components/TarotCardImage";
-import type { CardInsightText } from "@/lib/types";
+import { getCardImageUrl } from "@/lib/cardImages";
+import { getOrientationLabel, getUiText } from "@/lib/glossary";
 import OrientationChip from "./OrientationChip";
 
 interface ImageDescriptionSectionProps {
   drawnCard: DrawnCard;
   orientation?: CardOrientation;
-  text: CardInsightText;
   language: SupportedLanguage;
   direction?: "row" | "column";
 }
@@ -25,21 +23,14 @@ interface ImageDescriptionSectionProps {
 export default function ImageDescriptionSection({
   drawnCard,
   orientation,
-  text,
   language,
   direction = "row",
 }: ImageDescriptionSectionProps) {
   const card = drawnCard.card;
   const activeOrientation = orientation ?? drawnCard.orientation;
   const isColumn = direction === "column";
-  const orientationLabel =
-    activeOrientation === "reversed"
-      ? language === "zh"
-        ? "逆位"
-        : "Reversed"
-      : language === "zh"
-        ? "正位"
-        : "Upright";
+  const orientationLabel = getOrientationLabel(activeOrientation, language);
+  const text = getUiText(language).details;
 
   return (
     <Stack sx={{ pt: 1.5 }}>
@@ -61,7 +52,7 @@ export default function ImageDescriptionSection({
             lineHeight: 1.15,
           }}
         >
-          {getLocalizedText(card.name as LocalizedText, language)}
+          {getLocalizedText(card.name, language)}
         </Typography>
 
         <OrientationChip
@@ -83,8 +74,8 @@ export default function ImageDescriptionSection({
           }}
         >
           <TarotCardImage
-            imageUrl={`/images/rider-waite/${getImagePath(card.id)}`}
-            alt={getLocalizedText(card.name as LocalizedText, language)}
+            imageUrl={getCardImageUrl(card.id)}
+            alt={getLocalizedText(card.name, language)}
             isReversed={activeOrientation === "reversed"}
             glowColor="rgba(139,124,246,0.24)"
             sx={{ mx: "auto" }}
@@ -98,16 +89,16 @@ export default function ImageDescriptionSection({
               mt: 1,
             }}
           >
-            {language === "zh" ? "关键词" : "Keyword"}
+            {text.keyword}
           </Typography>
           <Typography
             variant="h6"
             sx={{
-              fontFamily: 'var(--font-display), "Cinzel", serif',
+              fontFamily: "var(--font-display)",
               color: "primary.light",
             }}
           >
-            {getLocalizedText(card.coreKeyword as LocalizedText, language)}
+            {getLocalizedText(card.coreKeyword, language)}
           </Typography>
         </Box>
 
@@ -130,7 +121,7 @@ export default function ImageDescriptionSection({
                 color="text.secondary"
                 sx={{ mt: 0.5, lineHeight: 1.8 }}
               >
-                {getLocalizedText(card.description as LocalizedText, language)}
+                {getLocalizedText(card.description, language)}
               </Typography>
             </Box>
 

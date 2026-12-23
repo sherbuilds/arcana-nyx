@@ -2,46 +2,14 @@ import type {
   CardOrientation,
   DeckScope,
   SupportedLanguage,
+  TarotCardContextualMeanings,
+  TarotCardReadingAspects,
 } from "@cometpisces/tarot-kit";
-import type { CardInsightText } from "@/lib/types";
 
-export interface HomePageText {
-  title: string;
-  subtitle: string;
-  stats: string;
-  cards: string;
-  major: string;
-  minor: string;
-  daily: string;
-  library: string;
-}
-
-export interface CardsPageText extends CardInsightText {
-  title: string;
-  cards: string;
-  labels: Record<CardsFilterValue, string>;
-  upright: string;
-  reversed: string;
-}
-
-export interface DailyPageText extends CardInsightText {
-  title: string;
-  subtitle: string;
-  fullDeck: string;
-  majorArcana: string;
-  minorArcana: string;
-  shuffle: string;
-  deckHint: string;
-  cardsAvailable: string;
-  historyTitle: string;
-  viewDetails: string;
-  reset: string;
-}
-
-export interface DeckScopeOption {
-  value: DeckScope;
-  label: string;
-}
+/**
+ * All UI text lives here. Chinese text is Traditional Chinese to match the
+ * card data in @cometpisces/tarot-kit.
+ */
 
 export type CardsFilterValue =
   | "all"
@@ -51,128 +19,245 @@ export type CardsFilterValue =
   | "swords"
   | "pentacles";
 
-const HOME_PAGE_TEXT: Record<SupportedLanguage, HomePageText> = {
-  zh: {
-    title: "夜祇司",
-    subtitle: "塔罗占卜与学习伙伴。",
-    stats: "已载入",
-    cards: "张牌",
-    major: "大阿卡纳",
-    minor: "小阿卡纳",
-    daily: "每日抽牌",
-    library: "牌库",
-  },
-  en: {
-    title: "Arcana Nyx",
-    subtitle: "A tarot reading and learning companion.",
-    stats: "cards loaded",
-    cards: "cards",
-    major: "major arcana",
-    minor: "minor arcana",
-    daily: "Daily Draw",
-    library: "Card Library",
-  },
-};
+export interface DeckScopeOption {
+  value: DeckScope;
+  label: string;
+}
 
-const CARDS_PAGE_TEXT: Record<SupportedLanguage, CardsPageText> = {
-  zh: {
-    title: "牌库",
-    cards: "张牌",
-    labels: {
-      all: "全部",
-      major: "大阿卡纳",
-      wands: "权杖",
-      cups: "圣杯",
-      swords: "宝剑",
-      pentacles: "星币",
+export interface UiText {
+  common: {
+    appName: string;
+    tagline: string;
+    upright: string;
+    reversed: string;
+    languageSwitch: string;
+    homeLink: string;
+  };
+  nav: {
+    label: string;
+    daily: string;
+    library: string;
+  };
+  home: {
+    subtitle: string;
+    stats: (counts: { total: number; major: number; minor: number }) => string;
+    daily: string;
+    library: string;
+  };
+  cards: {
+    title: string;
+    cardCount: (count: number) => string;
+    filterLabel: string;
+    filters: Record<CardsFilterValue, string>;
+    openCard: (name: string) => string;
+  };
+  daily: {
+    title: string;
+    subtitle: string;
+    scopes: Record<DeckScope, string>;
+    shuffle: string;
+    deckHint: string;
+    cardsAvailable: (count: number) => string;
+    faceDownCard: (position: number, total: number) => string;
+    historyTitle: string;
+    historyEmpty: string;
+    viewDetails: string;
+    reset: string;
+  };
+  details: {
+    close: string;
+    orientationTabsLabel: string;
+    sectionTabsLabel: string;
+    sectionTabs: [string, string, string];
+    keyword: string;
+    description: string;
+    meaning: string;
+    aspectsTitle: string;
+    aspects: Record<keyof TarotCardReadingAspects, string>;
+    contextsTitle: string;
+    contexts: Record<keyof TarotCardContextualMeanings, string>;
+  };
+  notFound: {
+    title: string;
+    body: string;
+    backHome: string;
+  };
+}
+
+const UI_TEXT: Record<SupportedLanguage, UiText> = {
+  en: {
+    common: {
+      appName: "Arcana Nyx",
+      tagline: "Daily tarot card readings",
+      upright: "Upright",
+      reversed: "Reversed",
+      languageSwitch: "Use Chinese",
+      homeLink: "Arcana Nyx home",
     },
-    upright: "正位",
-    reversed: "逆位",
-    coreKeyword: "核心關鍵字",
-    description: "描述",
-    meaning: "含义",
-  },
-  en: {
-    title: "Card Library",
-    cards: "cards",
-    labels: {
-      all: "All",
-      major: "Major Arcana",
-      wands: "Wands",
-      cups: "Cups",
-      swords: "Swords",
-      pentacles: "Pentacles",
+    nav: { label: "Main navigation", daily: "Daily", library: "Library" },
+    home: {
+      subtitle: "A tarot reading and learning companion.",
+      stats: ({ total, major, minor }) =>
+        `${total} cards loaded - ${major} major arcana, ${minor} minor arcana`,
+      daily: "Daily Draw",
+      library: "Card Library",
     },
-    upright: "Upright",
-    reversed: "Reversed",
-    coreKeyword: "Core Keyword",
-    description: "Description",
-    meaning: "Meaning",
+    cards: {
+      title: "Card Library",
+      cardCount: (count) => `${count} cards`,
+      filterLabel: "Filter cards by arcana or suit",
+      filters: {
+        all: "All",
+        major: "Major Arcana",
+        wands: "Wands",
+        cups: "Cups",
+        swords: "Swords",
+        pentacles: "Pentacles",
+      },
+      openCard: (name) => `Open details for ${name}`,
+    },
+    daily: {
+      title: "Daily Draw",
+      subtitle: "Let the cards whisper what today may hold.",
+      scopes: {
+        full: "Full Deck",
+        major: "Major Arcana",
+        minor: "Minor Arcana",
+      },
+      shuffle: "Shuffle",
+      deckHint: "Choose a card and let it become today’s message.",
+      cardsAvailable: (count) => `${count} cards available`,
+      faceDownCard: (position, total) =>
+        `Face-down card ${position} of ${total}`,
+      historyTitle: "Daily Draw History",
+      historyEmpty: "Your past draws will appear here.",
+      viewDetails: "View details",
+      reset: "Reset (dev only)",
+    },
+    details: {
+      close: "Close card details",
+      orientationTabsLabel: "Card orientation",
+      sectionTabsLabel: "Card insight sections",
+      sectionTabs: ["🌙 Meaning", "✨ Aspects", "🌟 Contexts"],
+      keyword: "Keyword",
+      description: "Description",
+      meaning: "Meaning",
+      aspectsTitle: "Reading Aspects",
+      aspects: {
+        currentSituation: "Current Situation",
+        innerState: "Inner State",
+        rootCause: "Root Cause",
+        development: "Development",
+        advice: "Advice",
+      },
+      contextsTitle: "Contextual Meanings",
+      contexts: {
+        love: "Love & Relationships",
+        work: "Work & Career",
+        interpersonal: "Interpersonal",
+        others: "Others",
+      },
+    },
+    notFound: {
+      title: "Page not found",
+      body: "The cards could not find this page.",
+      backHome: "Back to home",
+    },
   },
-};
-
-const DAILY_PAGE_TEXT: Record<SupportedLanguage, DailyPageText> = {
   zh: {
-    title: "每日抽牌",
-    subtitle: "让牌面轻声告诉你今天将发生什么。",
-    description: "描述",
-    meaning: "含义",
-    coreKeyword: "核心關鍵字",
-    fullDeck: "整副牌",
-    majorArcana: "大阿卡納",
-    minorArcana: "小阿卡納",
-    shuffle: "洗牌",
-    deckHint: "選擇一張牌，讓它成為今日的啟示。",
-    cardsAvailable: "张牌可选",
-    historyTitle: "历史抽牌",
-    viewDetails: "查看詳情",
-    reset: "重新開始",
-  },
-  en: {
-    title: "Daily Draw",
-    subtitle: "Let the cards whisper what today may hold.",
-    description: "Description",
-    meaning: "Meaning",
-    coreKeyword: "Core Keyword",
-    fullDeck: "Full Deck",
-    majorArcana: "Major Arcana",
-    minorArcana: "Minor Arcana",
-    shuffle: "Shuffle",
-    deckHint: "Choose a card and let it become today’s message.",
-    cardsAvailable: "cards available",
-    historyTitle: "Daily Draw History",
-    viewDetails: "View details",
-    reset: "Reset",
+    common: {
+      appName: "夜祇司",
+      tagline: "每日塔羅抽牌",
+      upright: "正位",
+      reversed: "逆位",
+      languageSwitch: "使用中文",
+      homeLink: "夜祇司首頁",
+    },
+    nav: { label: "主要導覽", daily: "每日", library: "牌庫" },
+    home: {
+      subtitle: "塔羅占卜與學習夥伴。",
+      stats: ({ total, major, minor }) =>
+        `已載入 ${total} 張牌 - ${major} 張大阿卡納，${minor} 張小阿卡納`,
+      daily: "每日抽牌",
+      library: "牌庫",
+    },
+    cards: {
+      title: "牌庫",
+      cardCount: (count) => `${count} 張牌`,
+      filterLabel: "依大阿卡納或牌組篩選",
+      filters: {
+        all: "全部",
+        major: "大阿卡納",
+        wands: "權杖",
+        cups: "聖杯",
+        swords: "寶劍",
+        pentacles: "錢幣",
+      },
+      openCard: (name) => `查看「${name}」的詳情`,
+    },
+    daily: {
+      title: "每日抽牌",
+      subtitle: "讓牌面輕聲告訴你今天將發生什麼。",
+      scopes: { full: "整副牌", major: "大阿卡納", minor: "小阿卡納" },
+      shuffle: "洗牌",
+      deckHint: "選擇一張牌，讓它成為今日的啟示。",
+      cardsAvailable: (count) => `${count} 張牌可選`,
+      faceDownCard: (position, total) =>
+        `背面朝上的牌，第 ${position} 張，共 ${total} 張`,
+      historyTitle: "抽牌紀錄",
+      historyEmpty: "過去抽到的牌會顯示在這裡。",
+      viewDetails: "查看詳情",
+      reset: "重新開始（僅限開發）",
+    },
+    details: {
+      close: "關閉卡牌詳情",
+      orientationTabsLabel: "牌位方向",
+      sectionTabsLabel: "卡牌內容分頁",
+      sectionTabs: ["🌙 牌義", "✨ 面向", "🌟 情境"],
+      keyword: "關鍵字",
+      description: "描述",
+      meaning: "含義",
+      aspectsTitle: "解讀面向",
+      aspects: {
+        currentSituation: "目前狀況",
+        innerState: "內在狀態",
+        rootCause: "根本原因",
+        development: "發展",
+        advice: "建議",
+      },
+      contextsTitle: "情境意義",
+      contexts: {
+        love: "愛情",
+        work: "工作",
+        interpersonal: "人際關係",
+        others: "其他",
+      },
+    },
+    notFound: {
+      title: "找不到頁面",
+      body: "牌面找不到這個頁面。",
+      backHome: "回到首頁",
+    },
   },
 };
 
-export function getHomePageText(language: SupportedLanguage): HomePageText {
-  return HOME_PAGE_TEXT[language];
+export function getUiText(language: SupportedLanguage): UiText {
+  return UI_TEXT[language];
 }
 
-export function getCardsPageText(language: SupportedLanguage): CardsPageText {
-  return CARDS_PAGE_TEXT[language];
-}
-
-export function getDailyPageText(language: SupportedLanguage): DailyPageText {
-  return DAILY_PAGE_TEXT[language];
-}
-
-export function getDeckScopeOptions(text: DailyPageText): DeckScopeOption[] {
-  return [
-    { value: "full", label: text.fullDeck },
-    { value: "major", label: text.majorArcana },
-    { value: "minor", label: text.minorArcana },
-  ];
+export function getDeckScopeOptions(
+  language: SupportedLanguage,
+): DeckScopeOption[] {
+  const { scopes } = UI_TEXT[language].daily;
+  return (["full", "major", "minor"] as const).map((value) => ({
+    value,
+    label: scopes[value],
+  }));
 }
 
 export function getOrientationLabel(
   orientation: CardOrientation,
   language: SupportedLanguage,
 ): string {
-  if (orientation === "reversed") {
-    return language === "zh" ? "逆位" : "Reversed";
-  }
-
-  return language === "zh" ? "正位" : "Upright";
+  return UI_TEXT[language].common[orientation];
 }

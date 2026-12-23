@@ -1,31 +1,28 @@
 "use client";
 
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { BottomNavigation, BottomNavigationAction, Paper } from "@mui/material";
 import AutoAwesomeIcon from "@mui/icons-material/AutoAwesome";
 import StyleIcon from "@mui/icons-material/Style";
+import type { SupportedLanguage } from "@cometpisces/tarot-kit";
+import { getUiText } from "@/lib/glossary";
+import { localizedHref, stripLanguagePrefix } from "@/lib/i18n";
 
-export function BottomNav() {
+export function BottomNav({ language }: { language: SupportedLanguage }) {
   const pathname = usePathname();
-  const router = useRouter();
-  const searchParams = useSearchParams();
-
-  const lang = searchParams.get("lang") === "zh" ? "zh" : "en";
-  const labels =
-    lang === "zh"
-      ? { daily: "每日", library: "牌库" }
-      : { daily: "Daily", library: "Library" };
-
-  const chineseFont = '"LXGW WenKai TC", cursive';
+  const labels = getUiText(language).nav;
+  const section = stripLanguagePrefix(pathname);
 
   const actionSx = {
     color: "text.secondary",
     minWidth: 0,
     gap: 0.3,
     "& .MuiBottomNavigationAction-label": {
-      fontFamily: lang === "zh" ? chineseFont : "var(--font-display)",
+      fontFamily:
+        language === "zh" ? "var(--font-chinese)" : "var(--font-display)",
       fontSize: "0.75rem",
-      letterSpacing: lang === "zh" ? 0.2 : 0.8,
+      letterSpacing: language === "zh" ? 0.2 : 0.8,
       mt: 0.25,
       opacity: 1,
       "&.Mui-selected": { fontSize: "0.75rem" },
@@ -38,6 +35,8 @@ export function BottomNav() {
 
   return (
     <Paper
+      component="nav"
+      aria-label={labels.label}
       elevation={0}
       sx={{
         position: "fixed",
@@ -62,7 +61,8 @@ export function BottomNav() {
       }}
     >
       <BottomNavigation
-        value={pathname}
+        value={section}
+        showLabels
         sx={{
           bgcolor: "transparent",
           height: 64,
@@ -73,14 +73,16 @@ export function BottomNav() {
           label={labels.daily}
           value="/daily"
           icon={<AutoAwesomeIcon fontSize="small" />}
-          onClick={() => router.push(`/daily?lang=${lang}`)}
+          component={Link}
+          href={localizedHref(language, "/daily")}
           sx={actionSx}
         />
         <BottomNavigationAction
           label={labels.library}
           value="/cards"
           icon={<StyleIcon fontSize="small" />}
-          onClick={() => router.push(`/cards?lang=${lang}`)}
+          component={Link}
+          href={localizedHref(language, "/cards")}
           sx={actionSx}
         />
       </BottomNavigation>

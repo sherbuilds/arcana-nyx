@@ -6,6 +6,7 @@ import type {
   CardOrientation,
   SupportedLanguage,
 } from "@cometpisces/tarot-kit";
+import { getUiText } from "@/lib/glossary";
 
 interface ReadingAspectSectionProps {
   /** The reading aspects object from TarotCard */
@@ -15,32 +16,6 @@ interface ReadingAspectSectionProps {
   /** Current language */
   language: SupportedLanguage;
 }
-
-const aspectLabels: Record<
-  keyof TarotCardReadingAspects,
-  { en: string; zh: string }
-> = {
-  currentSituation: {
-    en: "Current Situation",
-    zh: "目前狀況",
-  },
-  innerState: {
-    en: "Inner State",
-    zh: "內在狀態",
-  },
-  rootCause: {
-    en: "Root Cause",
-    zh: "根本原因",
-  },
-  development: {
-    en: "Development",
-    zh: "發展",
-  },
-  advice: {
-    en: "Advice",
-    zh: "建議",
-  },
-};
 
 /**
  * Displays the 5 reading aspects of a tarot card based on orientation
@@ -57,6 +32,7 @@ export function ReadingAspectSection({
     "development",
     "advice",
   ];
+  const text = getUiText(language).details;
 
   return (
     <Stack>
@@ -64,12 +40,12 @@ export function ReadingAspectSection({
         variant="h5"
         sx={{
           mb: 1,
-          fontFamily: 'var(--font-display), "Cinzel", serif',
+          fontFamily: "var(--font-display)",
           color: "secondary.main",
           textAlign: "center",
         }}
       >
-        {language === "en" ? "Reading Aspects" : "解讀面向"}
+        {text.aspectsTitle}
       </Typography>
 
       <Stack spacing={0.5}>
@@ -87,7 +63,7 @@ export function ReadingAspectSection({
                 letterSpacing: "0.1em",
               }}
             >
-              {aspectLabels[aspect][language]}
+              {text.aspects[aspect]}
             </Typography>
             <Box
               sx={{

@@ -10,32 +10,26 @@ import type {
 import { ReadingAspectSection } from "@/components/ReadingAspectSection";
 import { ContextualMeaningSection } from "@/components/ContextualMeaningSection";
 import ImageDescriptionSection from "@/components/ImageDescriptionSection";
-import type { CardInsightText } from "@/lib/types";
+import { getUiText } from "@/lib/glossary";
 
 interface CardDetailsTabsProps {
   drawnCard: DrawnCard;
-  text: CardInsightText;
   orientation: CardOrientation;
   language: SupportedLanguage;
 }
 
 const SWIPE_THRESHOLD = 40;
 
-const SECTION_TABS: Record<SupportedLanguage, [string, string, string]> = {
-  en: ["🌙 Meaning", "✨ Aspects", "🌟 Contexts"],
-  zh: ["🌙 牌义", "✨ 面向", "🌟 情境"],
-};
-
 export function CardDetailsTabs({
   drawnCard,
-  text,
   orientation,
   language,
 }: CardDetailsTabsProps) {
   const [activeStep, setActiveStep] = useState(0);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
 
-  const maxStep = SECTION_TABS[language].length - 1;
+  const text = getUiText(language).details;
+  const maxStep = text.sectionTabs.length - 1;
 
   const handleNext = () => {
     setActiveStep((current) => Math.min(current + 1, maxStep));
@@ -89,7 +83,6 @@ export function CardDetailsTabs({
           <ImageDescriptionSection
             drawnCard={drawnCard}
             orientation={orientation}
-            text={text}
             language={language}
           />
         )}
@@ -126,9 +119,7 @@ export function CardDetailsTabs({
           value={activeStep}
           onChange={(_, value: number) => setActiveStep(value)}
           variant="fullWidth"
-          aria-label={
-            language === "zh" ? "卡牌内容分页" : "Card insight sections"
-          }
+          aria-label={text.sectionTabsLabel}
           sx={{
             minHeight: 40,
 
@@ -163,7 +154,7 @@ export function CardDetailsTabs({
             },
           }}
         >
-          {SECTION_TABS[language].map((label) => (
+          {text.sectionTabs.map((label) => (
             <Tab key={label} label={label} />
           ))}
         </Tabs>

@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import type { SupportedLanguage } from "@cometpisces/tarot-kit";
 import {
   AppBar,
   Box,
@@ -13,21 +14,23 @@ import {
   Typography,
 } from "@mui/material";
 import { useTheme } from "@mui/material/styles";
+import { getUiText } from "@/lib/glossary";
+import {
+  localizedHref,
+  rememberLanguage,
+  stripLanguagePrefix,
+} from "@/lib/i18n";
 
-export function AppNavbar() {
+export function AppNavbar({ language }: { language: SupportedLanguage }) {
   const theme = useTheme();
   const pathname = usePathname();
   const router = useRouter();
-  const searchParams = useSearchParams();
+  const lang = language;
+  const text = getUiText(language).common;
 
-  const lang = searchParams.get("lang") === "zh" ? "zh" : "en";
-  const appName = lang === "zh" ? "夜祇司" : theme.brand.appName;
-
-  const setLanguage = (value: "en" | "zh") => {
-    const params = new URLSearchParams(searchParams.toString());
-    params.set("lang", value);
-    const queryString = params.toString();
-    router.replace(queryString ? `${pathname}?${queryString}` : pathname);
+  const setLanguage = (value: SupportedLanguage) => {
+    rememberLanguage(value);
+    router.replace(localizedHref(value, stripLanguagePrefix(pathname)));
   };
 
   return (
@@ -71,7 +74,8 @@ export function AppNavbar() {
               alignItems: "center",
             }}
             component={Link}
-            href={`/?lang=${lang}`}
+            href={localizedHref(lang)}
+            aria-label={text.homeLink}
           >
             <Box
               sx={{
@@ -87,7 +91,7 @@ export function AppNavbar() {
             >
               <Image
                 src={theme.brand.logoPath}
-                alt={`${theme.brand.appName} logo`}
+                alt=""
                 width={50}
                 height={50}
                 style={{ objectFit: "cover", display: "block" }}
@@ -99,7 +103,7 @@ export function AppNavbar() {
               sx={{
                 fontFamily:
                   lang === "zh"
-                    ? '"WDXL Lubrifont SC", sans-serif'
+                    ? "var(--font-chinese-display)"
                     : "var(--font-display)",
                 fontWeight: lang === "zh" ? 400 : 700,
                 fontSize: lang === "zh" ? "2rem" : "1.5rem",
@@ -114,7 +118,7 @@ export function AppNavbar() {
                 backgroundClip: "text",
               }}
             >
-              {appName}
+              {text.appName}
             </Typography>
           </Stack>
 
@@ -141,7 +145,7 @@ export function AppNavbar() {
               checked={lang === "zh"}
               onChange={(_event, checked) => setLanguage(checked ? "zh" : "en")}
               color="primary"
-              slotProps={{ input: { "aria-label": "language switch" } }}
+              slotProps={{ input: { "aria-label": text.languageSwitch } }}
               sx={{ mx: -0.5 }}
             />
             <Typography

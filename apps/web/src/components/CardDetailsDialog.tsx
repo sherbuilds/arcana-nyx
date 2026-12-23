@@ -11,14 +11,12 @@ import {
 } from "@mui/material";
 import type { SupportedLanguage, TarotCard } from "@cometpisces/tarot-kit";
 import { CardDetailsTabs } from "@/components/CardDetailsTabs";
-import type { CardInsightText } from "@/lib/types";
-import { getOrientationLabel } from "@/lib/glossary";
+import { getOrientationLabel, getUiText } from "@/lib/glossary";
 
 interface CardDetailsDialogProps {
   open: boolean;
   card: TarotCard;
   orientationTab: number;
-  text: CardInsightText;
   language: SupportedLanguage;
   isFullScreen?: boolean;
   onClose: () => void;
@@ -29,13 +27,13 @@ export function CardDetailsDialog({
   open,
   card,
   orientationTab,
-  text,
   language,
   isFullScreen = false,
   onClose,
   onOrientationChange,
 }: CardDetailsDialogProps) {
   const orientation = orientationTab === 0 ? "upright" : "reversed";
+  const text = getUiText(language).details;
 
   return (
     <Dialog
@@ -51,7 +49,8 @@ export function CardDetailsDialog({
             backgroundImage:
               "radial-gradient(circle at top, rgba(139,124,246,0.14), transparent 38%)",
             maxHeight: isFullScreen ? "88vh" : "90vh",
-            borderRadius: "54px 54px 0 0",
+            // Bottom sheet on phones; a normal rounded dialog elsewhere.
+            borderRadius: isFullScreen ? "28px 28px 0 0" : 4,
             overflow: "hidden",
             border: "1px solid rgba(255,255,255,0.08)",
             boxShadow: "0 24px 80px rgba(0,0,0,0.65)",
@@ -66,7 +65,7 @@ export function CardDetailsDialog({
     >
       <IconButton
         onClick={onClose}
-        aria-label="Close card details"
+        aria-label={text.close}
         sx={{
           position: "absolute",
           right: 10,
@@ -106,6 +105,7 @@ export function CardDetailsDialog({
             value={orientationTab}
             onChange={(_, value) => onOrientationChange(value)}
             variant="fullWidth"
+            aria-label={text.orientationTabsLabel}
             sx={{
               minHeight: 44,
               pr: 4,
@@ -131,7 +131,6 @@ export function CardDetailsDialog({
         <CardDetailsTabs
           key={`${card.id}-${orientationTab}`}
           drawnCard={{ card, orientation }}
-          text={text}
           orientation={orientation}
           language={language}
         />

@@ -1,10 +1,12 @@
+/* Font stacks. The first entry in each is a self-hosted font from theme/fonts.ts. */
 :root {
   --font-body:
-    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-display: "Cinzel", "Georgia", "Times New Roman", serif;
+    var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: var(--font-cinzel), "Georgia", "Times New Roman", serif;
   --font-chinese:
-    "LXGW WenKai TC", "WenQuanYi Zen Hei", "PingFang SC", "Microsoft YaHei",
+    var(--font-wenkai), "PingFang TC", "Microsoft JhengHei", "Noto Sans TC",
     sans-serif;
+  --font-chinese-display: var(--font-lubrifont), var(--font-chinese);
 }
 
 html {

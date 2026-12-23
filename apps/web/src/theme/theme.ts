@@ -62,34 +62,34 @@ export const appTheme = createTheme({
     divider: "rgba(255,255,255,0.08)",
   },
   typography: {
-    fontFamily: 'var(--font-body), "Inter", system-ui, sans-serif',
+    fontFamily: "var(--font-body)",
     h1: {
-      fontFamily: 'var(--font-display), "Cinzel", serif',
+      fontFamily: "var(--font-display)",
       fontSize: "2rem",
       letterSpacing: 1,
       fontWeight: 700,
     },
     h2: {
-      fontFamily: 'var(--font-display), "Cinzel", serif',
+      fontFamily: "var(--font-display)",
       fontSize: "1.5rem",
       fontWeight: 700,
     },
     h3: {
-      fontFamily: 'var(--font-display), "Cinzel", serif',
+      fontFamily: "var(--font-display)",
       fontWeight: 700,
       letterSpacing: 0.6,
     },
     h4: {
-      fontFamily: 'var(--font-display), "Cinzel", serif',
+      fontFamily: "var(--font-display)",
       fontWeight: 700,
       letterSpacing: 0.4,
     },
     h5: {
-      fontFamily: 'var(--font-display), "Cinzel", serif',
+      fontFamily: "var(--font-display)",
       letterSpacing: 0.6,
     },
     h6: {
-      fontFamily: 'var(--font-display), "Cinzel", serif',
+      fontFamily: "var(--font-display)",
       letterSpacing: 0.5,
     },
     body1: {

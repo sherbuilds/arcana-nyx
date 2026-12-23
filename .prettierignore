@@ -5,4 +5,4 @@ build
 coverage
 pnpm-lock.yaml
 apps/web/public/images/rider-waite
-tools/python/cards.generated.json
+.pytest_cache
