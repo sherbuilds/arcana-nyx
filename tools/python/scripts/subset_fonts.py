@@ -4,7 +4,7 @@ The Chinese fonts are 10+ MB each, so they are cut down to the characters
 the web app's own source uses (UI text, not card data). Re-run this after
 adding Chinese UI text:
 
-    pip install -e "tools/python[fonts]"
+    pip install "fonttools>=4.50" "brotli>=1.1"
     python tools/python/scripts/subset_fonts.py --source /path/to/ttf-folder
 
 The source folder must hold these files from https://github.com/google/fonts (ofl/):

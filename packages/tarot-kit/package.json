@@ -22,6 +22,7 @@
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
+    "@cometpisces/tarot-kit-images": "workspace:*",
     "@types/node": "^25.6.0",
     "typescript": "^6.0.2"
   },

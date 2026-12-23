@@ -11,7 +11,8 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
-    "./images/*": "./images/*"
+    "./images/*": "./images/*",
+    "./package.json": "./package.json"
   },
   "files": [
     "dist",

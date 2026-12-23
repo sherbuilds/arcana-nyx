@@ -27,8 +27,26 @@ jobs:
           node-version: 22
           cache: pnpm
 
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: |
+          pnpm install --frozen-lockfile
+          pip install "pytest>=8.0"
 
       - name: Run checks
         run: pnpm check
+
+      - name: Check exported card data is up to date
+        run: |
+          pnpm --filter @cometpisces/tarot-kit export:json
+          git diff --exit-code tools/python/cards.generated.json
+
+      - name: Validate card data
+        working-directory: tools/python
+        run: |
+          python scripts/validate_cards.py
+          python -m pytest -q
