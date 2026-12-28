@@ -1,2 +1,11 @@
 packages:
   - "apps/*"
+
+# Scoped to the vulnerable ranges of build-time transitive dependencies of
+# next@16.5.3 (via styled-jsx's Babel chain). Each override stays within the
+# current major version. Remove once next ships patched versions.
+overrides:
+  "@babel/core@<7.29.6": "^7.29.6" # GHSA-4x5r-pxfx-6jf8
+  "browserslist@<4.28.7": "^4.28.7" # GHSA-c83g-rgw3-j3cx, GHSA-73wf-gq98-2v4g
+  "baseline-browser-mapping@>=2.0.0 <2.11.0": "^2.11.0" # GHSA-w5vr-8v7q-w6rv
+  "semver@>=6.0.0 <6.3.2": "^6.3.2" # GHSA-rfgr-cjwv-66j6
