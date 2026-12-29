@@ -1,7 +1,10 @@
 # Working on arcana-nyx
 
 The plan, work items (MW-xxx), decisions (MD-xx) and progress log live in
-`docs/MASTER_ROADMAP.md`. Update its §14 as work proceeds.
+`docs/MASTER_ROADMAP.md`, the single maintained roadmap for this repository
+and tarot-kit. Record batch results, commits, PRs, releases and deployments in
+its §14. Reports in `docs/audit/` are point-in-time records: leave their
+findings unchanged.
 
 ## Commands
 

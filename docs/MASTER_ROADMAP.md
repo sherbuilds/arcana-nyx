@@ -1,8 +1,8 @@
 # Master Development Roadmap: Arcana Nyx and tarot-kit
 
-**Status:** active plan. Created 2026-12-28. Last updated 2026-12-29 (B-AN-01 merged, deployed and validated; MD-13 and MD-14 approved; B-AN-02 and B-TK-01 in review; documentation baseline).
+**Status:** active plan. Created 2026-12-28. Last updated 2026-12-29 (B-AN-01 accepted as complete; merges of B-AN-02, B-TK-01 and both documentation baselines approved; B-TK-02 and B-AN-03 approved; MD-05 and MD-08 approved).
 **Scope:** `arcana-nyx` (app) and `tarot-kit` (packages `@cometpisces/tarot-kit` and `@cometpisces/tarot-kit-images`).
-**Authority:** once you approve it, this is the single maintained planning document for both repositories. The 19 audit reports stay unchanged as point-in-time evidence.
+**Authority:** the single maintained roadmap and progress log for both repositories (confirmed 2026-12-29). Batch results, commits, PRs, package releases and deployments are recorded here; tarot-kit keeps no separate tracker. The 19 audit reports stay unchanged as point-in-time records.
 
 > **Nothing in this roadmap is approved for implementation.** Interim decisions
 > show agreement with a direction only. Each batch needs your explicit approval.
@@ -11,19 +11,19 @@
 
 **Evidence sources and ID prefixes**
 
-| Prefix                       | Source                                                                                                                                       |
-| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| `AN:XXX-nn`                  | Arcana Nyx findings: [07 Findings Register](audit/07_FINDINGS_REGISTER.md), as amended by [10 Addendum](audit/10_ADDENDUM_INTERIM_REVIEW.md) |
-| `R0.1`…`R5.6`                | Arcana Nyx original roadmap items: [08](audit/08_DEVELOPMENT_ROADMAP.md) (superseded by this document)                                       |
-| `REQ-01`…`REQ-55`            | Preserved requirements: [13](audit/13_REQUIREMENTS_FROM_IMPLEMENTATION_PLAN.md)                                                              |
-| `FE-nn`                      | Feature inventory: [02](audit/02_FEATURE_INVENTORY.md)                                                                                       |
-| `D-nn`, `D-nna`              | Arcana Nyx decisions: [09](audit/09_DECISIONS_REQUIRED.md), [10 §1, §5](audit/10_ADDENDUM_INTERIM_REVIEW.md)                                 |
-| `TK-0xx`                     | tarot-kit package findings: `tarot-kit/docs/audit/AUDIT_REPORT.md`                                                                           |
-| `TK-1xx`                     | Integration findings: `tarot-kit/docs/audit/INTEGRATION_REVIEW.md`                                                                           |
-| `WI-nn`, `DEC-nn`            | tarot-kit work items and decisions: `tarot-kit/docs/audit/DEVELOPMENT_ROADMAP.md` (superseded by this document)                              |
-| `MW-nnn`, `MD-nn`, `B-xx-nn` | **New in this document:** master work items, master decisions and implementation batches                                                     |
-| SEC-01 advisory detail       | [11](audit/11_SEC-01_ADVISORY_ANALYSIS.md)                                                                                                   |
-| Validation and reproductions | [14](audit/14_SUPPLEMENTARY_VALIDATION.md), `audit/evidence/`                                                                                |
+| Prefix                       | Source                                                                                                          |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `AN:XXX-nn`                  | Arcana Nyx findings: 07 Findings Register, as amended by 10 Addendum (both kept locally, not published; §14.4)  |
+| `R0.1`…`R5.6`                | Arcana Nyx original roadmap items: [08](audit/08_DEVELOPMENT_ROADMAP.md) (superseded by this document)          |
+| `REQ-01`…`REQ-55`            | Preserved requirements: [13](audit/13_REQUIREMENTS_FROM_IMPLEMENTATION_PLAN.md)                                 |
+| `FE-nn`                      | Feature inventory: [02](audit/02_FEATURE_INVENTORY.md)                                                          |
+| `D-nn`, `D-nna`              | Arcana Nyx decisions: 09, 10 §1, §5 (kept locally, not published; §14.4)                                        |
+| `TK-0xx`                     | tarot-kit package findings: `tarot-kit/docs/audit/AUDIT_REPORT.md` (kept locally, not published; §14.4)         |
+| `TK-1xx`                     | Integration findings: `tarot-kit/docs/audit/INTEGRATION_REVIEW.md`                                              |
+| `WI-nn`, `DEC-nn`            | tarot-kit work items and decisions: `tarot-kit/docs/audit/DEVELOPMENT_ROADMAP.md` (superseded by this document) |
+| `MW-nnn`, `MD-nn`, `B-xx-nn` | **New in this document:** master work items, master decisions and implementation batches                        |
+| SEC-01 advisory detail       | [11](audit/11_SEC-01_ADVISORY_ANALYSIS.md)                                                                      |
+| Validation and reproductions | [14](audit/14_SUPPLEMENTARY_VALIDATION.md), `audit/evidence/`                                                   |
 
 Effort scale (one developer who knows the code, tests and docs included):
 **XS** < 2 h · **S** ≤ 1 day · **M** 2–4 days · **L** 1–2 weeks · **XL** > 2 weeks.
@@ -948,17 +948,17 @@ New recommendations requiring approval. **Approved 2026-12-29:** MD-01 (c), MD-0
 - **Your proposed direction (2026-12-29):** ESM-first with a `default` condition; no CommonJS build without a demonstrated consumer; document and test runtime and resolution behaviour; claim no CommonJS compatibility beyond what is verified. This matches (a).
 - **What the README may claim** (after B-TK-01 validation): "ESM-only. Works with `import` on [the Node versions tested] and in bundlers ([the bundlers tested]). `require()` works on Node versions with `require(esm)` support: [the versions B-TK-01 actually tested]. There is no CommonJS build." The pack-install-import check (MW-024) keeps testing those cases on every PR.
 
-**MD-05 Day-boundary policy** (D-10a; MW-007, §7.5). _Needed for B-AN-04._
+**MD-05 Day-boundary policy** (D-10a; MW-007, §7.5). **Approved: (a), 2026-12-29.** A rolling 24-hour limit is not approved; a configurable reading timezone is deferred.
 
 - **Options:** (a) device-local calendar day, record `tz`, accept travel effects; (b) a fixed "home" timezone, user-configurable; (c) rolling 24 hours.
 - **Recommended: (a)**, with a configurable reading timezone kept possible later (stored `tz`). **Rationale:** matches the "daily" ritual and is proportionate for a local app. **Deferral:** blocks only MW-007 (MW-005/006 can use (a) as an interim default).
-- **Your proposed direction (2026-12-29), recorded for B-AN-04:** device-local calendar day; each draw records its timezone, timestamp (`confirmedAt`) and local date; midnight rollover and focus-based revalidation; existing records are preserved when the timezone changes; a user-configurable reading timezone is deferred unless a need is demonstrated. This matches (a) and §7.5. Confirm it when you approve B-AN-04.
+- **Approved direction (2026-12-29):** device-local calendar day; each draw records its timezone, timestamp (`confirmedAt`) and local date; midnight rollover and focus-based revalidation; existing records are preserved when the timezone changes; a user-configurable reading timezone is deferred unless a need is demonstrated. This matches (a) and §7.5.
 
-**MD-08 Persistence schema** (D-04 detail; MW-005, §7.4). _Needed for B-AN-04._
+**MD-08 Persistence schema** (D-04 detail; MW-005, §7.4). **Approved: (a), 2026-12-29**, with Web Locks for multi-tab coordination subject to a defined fallback where the API is unavailable.
 
 - **Options:** (a) the minimal v1 daily record in §7.4, generalised later with a migration; (b) design the full reading record now.
 - **Recommended: (a).** Spread requirements are not set yet. A v1 → v2 migration is cheap with versioned records.
-- **Your proposed direction (2026-12-29), recorded for B-AN-04:** versioned, id-based records; validated card ids and orientations; migration and corrupted-data handling; real concurrent-write protection across tabs (not only post-write UI sync); compatible with future history without building the reading system now. This matches (a). §7.4 and MW-006 now specify an exclusive Web Lock around read-check-write for the concurrency part. Confirm it when you approve B-AN-04.
+- **Approved direction (2026-12-29):** versioned, id-based records; validated card ids and orientations; migration and corrupted-data handling; real concurrent-write protection across tabs (not only post-write UI sync); compatible with future history without building the reading system now. This matches (a). §7.4 and MW-006 now specify an exclusive Web Lock around read-check-write for the concurrency part.
 
 **MD-14 Vercel automatic deployments** (D-08; MW-073, MW-074). **Approved: (a), 2026-12-29**, with the workflow in §9.4. B-AN-01 was the first merge under it.
 
@@ -1118,6 +1118,12 @@ Record approvals here as they are given (date, ID, decision, scope).
 | 2026-12-29 | B-AN-02      | Approved: MW-003, MW-004; commit, push, PR. Merge and deployment not approved                                                                                                    | PR #3                                                                |
 | 2026-12-29 | MD-13        | Approved: necessary Playwright and axe dev dependencies, reproducible commands, local and CI runs, documentation                                                                 | In PR #3                                                             |
 | 2026-12-29 | B-TK-01      | Approved: MW-020 part 1 (MD-01 (c)), MW-021, MW-022 (MD-02 (a)), tests and docs; commit, push, PR. No publication                                                                | tarot-kit PR #1                                                      |
+| 2026-12-29 | B-AN-01      | Accepted as complete. Not to be reopened; the 22 dev-only advisories stay under MW-002                                                                                           | —                                                                    |
+| 2026-12-29 | Merges       | Approved after pre-merge validation: arcana-nyx PR #3 and PR #4 (each production deployment authorised for these PRs only), tarot-kit PR #1 and PR #2. No npm publication        | §14.2                                                                |
+| 2026-12-29 | Docs         | Excluded reports stay local; links to them resolved without publishing them. This roadmap is the single maintained tracker                                                       | §14.4                                                                |
+| 2026-12-29 | B-TK-02      | Approved: MW-024, MW-025, preparing R1 validation. Manual changelog; no Changesets; no tags, release operations or publication; commit, push, PR (not merge)                     | —                                                                    |
+| 2026-12-29 | B-AN-03      | Approved: MW-009, MW-010, MW-011, MW-040; commit, push, PR (not merge or deployment)                                                                                             | —                                                                    |
+| 2026-12-29 | MD-05, MD-08 | Approved (device-local calendar day; versioned id-based records with Web Locks). B-AN-04 implementation not yet authorised; scope to be prepared                                 | §11.2, §7.4, §7.5                                                    |
 
 ### 14.4 Documentation baseline
 
