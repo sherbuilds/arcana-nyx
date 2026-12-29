@@ -1,0 +1,146 @@
+{
+  "dailyLayout": {
+    "viewport": [390, 664],
+    "scrollH": 1922,
+    "scopeButtons": [
+      "Full Deck@{\"t\":201,\"l\":18,\"w\":94,\"h\":45}",
+      "Major Arcana@{\"t\":201,\"l\":128,\"w\":123,\"h\":45}",
+      "Minor Arcana@{\"t\":254,\"l\":26,\"w\":124,\"h\":45}",
+      "Shuffle@{\"t\":254,\"l\":166,\"w\":84,\"h\":45}"
+    ],
+    "card": {
+      "t": 351,
+      "l": 18,
+      "w": 54,
+      "h": 95
+    },
+    "navTop": 598,
+    "navH": 66,
+    "safeAreaPadding": "0px"
+  },
+  "axe:daily-deck": [],
+  "dialog": {
+    "paper": [91, 40, 40],
+    "labelledbyExists": false,
+    "selectedSection": ["Reversed", "🌙 Meaning"]
+  },
+  "axe:dialog-open": [
+    {
+      "id": "aria-dialog-name",
+      "impact": "serious",
+      "n": 1,
+      "help": "ARIA dialog and alertdialog nodes should have an accessible name",
+      "sample": ".MuiPaper-elevation24"
+    },
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "n": 3,
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "sample": ".css-hdusd6 > .css-9cmc7z.MuiTypography-caption"
+    },
+    {
+      "id": "scrollable-region-focusable",
+      "impact": "serious",
+      "n": 1,
+      "help": "Scrollable region must have keyboard access",
+      "sample": ".css-khxc6j"
+    }
+  ],
+  "afterSwipeSection": ["Reversed", "✨ Aspects"],
+  "focusAfterClose": "<body style=\"margin: 0px; min-height: 100vh; display: flex; justify-content: center; background: rgb(9, 11, 20);\"><div h",
+  "axe:daily-drawn": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "n": 1,
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "sample": ".css-9cmc7z"
+    },
+    {
+      "id": "heading-order",
+      "impact": "moderate",
+      "n": 1,
+      "help": "Heading levels should only increase by one",
+      "sample": "h5"
+    }
+  ],
+  "axe:cards": [],
+  "axe:home-zh": [],
+  "keyboardDraw": {
+    "tabsToFirstCard": 7,
+    "dialogOpen": true,
+    "focusInDialog": true
+  },
+  "multiTab": {
+    "nameA": "Five of Pentacles",
+    "bDeckCardsAfterADrew": 78,
+    "nameB": "Ten of Wands",
+    "stored": {
+      "draw": "ten-of-wands",
+      "history": [
+        {
+          "date": "2026-12-28",
+          "cardId": "ten-of-wands",
+          "orientation": "upright",
+          "deckScope": "full"
+        }
+      ]
+    },
+    "tabAShowsAfterReload": "Ten of Wands"
+  },
+  "midnight": {
+    "dayOneHistory": [
+      {
+        "date": "2026-12-28",
+        "cardId": "nine-of-swords",
+        "orientation": "upright",
+        "deckScope": "full"
+      }
+    ],
+    "afterMidnightNoReload": {
+      "deckCards": 0,
+      "viewDetailsShown": 1
+    },
+    "afterMidnightReload": {
+      "deckCards": 78,
+      "dialog": 0
+    }
+  },
+  "timezoneTravel": {
+    "deckAvailableInTokyoOneHourLater": 78
+  },
+  "perf": {
+    "/en": {
+      "ttfb": 151,
+      "fcp": 560,
+      "lcp": 560,
+      "cls": 0,
+      "tbtApprox": 10,
+      "load": 2839,
+      "jsTransferKB": 411,
+      "heapMB": 10
+    },
+    "/en/daily": {
+      "ttfb": 151,
+      "fcp": 584,
+      "lcp": 584,
+      "cls": 0,
+      "tbtApprox": 29,
+      "load": 2945,
+      "jsTransferKB": 560,
+      "heapMB": 11.2,
+      "tapToDialogMs": 180
+    },
+    "/en/cards": {
+      "ttfb": 151,
+      "fcp": 600,
+      "lcp": 2420,
+      "cls": 0,
+      "tbtApprox": 37,
+      "load": 4633,
+      "jsTransferKB": 411,
+      "heapMB": 14.3
+    }
+  }
+}
