@@ -22,9 +22,16 @@ import {
 import { CardDetailsDialog } from "@/components/CardDetailsDialog";
 import { TarotCardImage } from "@/components/TarotCardImage";
 import { cardFocusRing, getCardImageUrl } from "@/lib/cardImages";
-import { getUiText, type CardsFilterValue } from "@/lib/glossary";
+import {
+  CARD_GROUP_ORDER,
+  getUiText,
+  type CardsFilterValue,
+} from "@/lib/glossary";
 
-const allCards = getAllCards();
+// Stable sort: each group keeps the package's order (by card number).
+const groupRank = (card: TarotCard) =>
+  CARD_GROUP_ORDER.indexOf(card.suit ?? "major");
+const allCards = [...getAllCards()].sort((a, b) => groupRank(a) - groupRank(b));
 
 const suitColors = {
   major: {
