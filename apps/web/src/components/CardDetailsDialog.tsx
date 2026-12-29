@@ -9,6 +9,7 @@ import {
   IconButton,
   Tab,
   Tabs,
+  Typography,
 } from "@mui/material";
 import {
   getLocalizedText,
@@ -32,6 +33,8 @@ interface CardDetailsDialogProps {
   /** Called once the close transition has finished. */
   onExited?: () => void;
   onOrientationChange: (value: number) => void;
+  /** Shown above the tabs and announced as the dialog's description. */
+  notice?: string;
 }
 
 const ORIENTATIONS: CardOrientation[] = ["upright", "reversed"];
@@ -46,11 +49,13 @@ export function CardDetailsDialog({
   onClose,
   onExited,
   onOrientationChange,
+  notice,
 }: CardDetailsDialogProps) {
   const orientation = ORIENTATIONS[orientationTab] ?? "upright";
   const text = getUiText(language).details;
   const baseId = useId();
   const titleId = `${baseId}-title`;
+  const noticeId = `${baseId}-notice`;
   const orientationPanelId = `${baseId}-orientation-panel`;
   const orientationTabId = (index: number) => `${baseId}-orientation-${index}`;
 
@@ -59,6 +64,7 @@ export function CardDetailsDialog({
       open={open}
       onClose={onClose}
       aria-labelledby={titleId}
+      aria-describedby={notice ? noticeId : undefined}
       maxWidth="sm"
       fullWidth
       fullScreen={isFullScreen}
@@ -130,6 +136,11 @@ export function CardDetailsDialog({
             borderBottom: "1px solid rgba(255,255,255,0.08)",
           }}
         >
+          {notice && (
+            <Typography id={noticeId} variant="body2" sx={{ pr: 5, mb: 1.5 }}>
+              {notice}
+            </Typography>
+          )}
           <Tabs
             value={orientationTab}
             onChange={(_, value) => onOrientationChange(value)}

@@ -9,6 +9,7 @@ const languages = [
     lang: "en",
     htmlLang: "en",
     viewDetails: "View details",
+    reveal: "Reveal my card",
     firstCard: "The Fool",
     firstMinorCard: "Ace of Wands",
   },
@@ -16,6 +17,7 @@ const languages = [
     lang: "zh",
     htmlLang: "zh-Hant",
     viewDetails: "查看詳情",
+    reveal: "揭示我的牌",
     firstCard: "愚者",
     firstMinorCard: "權杖一",
   },
@@ -62,6 +64,7 @@ for (const {
   lang,
   htmlLang,
   viewDetails,
+  reveal,
   firstCard,
   firstMinorCard,
 } of languages) {
@@ -86,6 +89,7 @@ for (const {
       await expect(deck).toHaveCount(78);
 
       await deck.first().click();
+      await page.getByRole("button", { name: reveal }).click();
       const dialog = page.getByRole("dialog");
       await expect(dialog).toBeVisible();
       await expectImagesLoaded(page, "[role=dialog] img");

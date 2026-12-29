@@ -11,9 +11,12 @@ async function expectNoSeriousViolations(page: Page, state: string) {
   expect(serious, `axe serious/critical violations in "${state}"`).toEqual([]);
 }
 
-async function openDailyDialog(page: Page, lang: string) {
+const REVEAL = { en: "Reveal my card", zh: "揭示我的牌" } as const;
+
+async function openDailyDialog(page: Page, lang: keyof typeof REVEAL) {
   await page.goto(`/${lang}/daily`);
   await page.locator("main button:has(img)").first().click();
+  await page.getByRole("button", { name: REVEAL[lang] }).click();
   const dialog = page.getByRole("dialog");
   await expect(dialog).toBeVisible();
   return dialog;
@@ -27,6 +30,13 @@ for (const lang of ["en", "zh"] as const) {
         await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
         await expectNoSeriousViolations(page, `${lang}${path}`);
       }
+    });
+
+    test("daily deck with a chosen card", async ({ page }) => {
+      await page.goto(`/${lang}/daily`);
+      await page.getByRole("radio").nth(4).click();
+      await expect(page.getByRole("radio", { checked: true })).toHaveCount(1);
+      await expectNoSeriousViolations(page, `${lang} daily selection`);
     });
 
     test("daily dialog, every section, and after the draw", async ({
@@ -145,6 +155,13 @@ test.describe("keyboard and focus (en)", () => {
     const firstCard = page.locator("main button:has(img)").first();
     await expect(firstCard).toBeVisible();
     await firstCard.focus();
+    // Enter chooses the card; Tab moves past Clear to "Reveal my card".
+    await page.keyboard.press("Enter");
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Tab");
+    await expect(
+      page.getByRole("button", { name: "Reveal my card" }),
+    ).toBeFocused();
     await page.keyboard.press("Enter");
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();

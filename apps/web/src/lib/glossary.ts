@@ -75,6 +75,19 @@ export interface UiText {
     historyEmpty: string;
     viewDetails: string;
     reset: string;
+    deckLabel: string;
+    choosePrompt: string;
+    chosen: (position: number, total: number) => string;
+    reveal: string;
+    revealing: string;
+    clearSelection: string;
+    resetNote: string;
+    notices: {
+      drawnElsewhere: string;
+      newDay: string;
+      notSaved: string;
+      newerVersion: string;
+    };
   };
   details: {
     close: string;
@@ -145,6 +158,23 @@ const UI_TEXT: Record<SupportedLanguage, UiText> = {
       historyEmpty: "Your past draws will appear here.",
       viewDetails: "View details",
       reset: "Reset (dev only)",
+      deckLabel: "Face-down cards",
+      choosePrompt: "Choose a face-down card.",
+      chosen: (position, total) => `Card ${position} of ${total} chosen.`,
+      reveal: "Reveal my card",
+      revealing: "Revealing…",
+      clearSelection: "Clear",
+      resetNote:
+        "Your daily draw resets at midnight, local time on this device.",
+      notices: {
+        drawnElsewhere:
+          "Today’s card was already drawn in another tab, so it is shown here.",
+        newDay: "A new day has begun. You can draw again.",
+        notSaved:
+          "This draw can’t be saved on this device, so it will be gone when you leave.",
+        newerVersion:
+          "Your saved draws come from a newer version of Arcana Nyx. Reload the page to update. Until then, draws aren’t saved.",
+      },
     },
     details: {
       close: "Close card details",
@@ -224,6 +254,20 @@ const UI_TEXT: Record<SupportedLanguage, UiText> = {
       historyEmpty: "過去抽到的牌會顯示在這裡。",
       viewDetails: "查看詳情",
       reset: "重新開始（僅限開發）",
+      deckLabel: "背面朝上的牌",
+      choosePrompt: "選擇一張背面朝上的牌。",
+      chosen: (position, total) => `已選擇第 ${position} 張，共 ${total} 張。`,
+      reveal: "揭示我的牌",
+      revealing: "揭示中…",
+      clearSelection: "清除",
+      resetNote: "每日抽牌於此裝置的當地時間午夜重置。",
+      notices: {
+        drawnElsewhere: "今天的牌已在另一個分頁抽出，在此顯示。",
+        newDay: "新的一天開始了，你可以再次抽牌。",
+        notSaved: "此裝置無法儲存這次抽牌，離開後將不會保留。",
+        newerVersion:
+          "你的抽牌紀錄來自較新版本的 Arcana Nyx。請重新載入頁面以更新；在此之前，抽牌不會被儲存。",
+      },
     },
     details: {
       close: "關閉卡牌詳情",

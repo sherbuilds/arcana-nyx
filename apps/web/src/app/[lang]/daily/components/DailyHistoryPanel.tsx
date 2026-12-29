@@ -6,13 +6,13 @@ import {
   getLocalizedText,
   type SupportedLanguage,
 } from "@cometpisces/tarot-kit";
-import type { DailyHistoryRecord } from "@/lib/storage";
+import type { DailyDrawRecordV1 } from "@/lib/daily/record";
 import { getOrientationLabel } from "@/lib/glossary";
 
 const HISTORY_LIMIT = 7;
 
 interface DailyHistoryPanelProps {
-  records: DailyHistoryRecord[];
+  records: DailyDrawRecordV1[];
   language: SupportedLanguage;
   title: string;
   emptyLabel: string;
