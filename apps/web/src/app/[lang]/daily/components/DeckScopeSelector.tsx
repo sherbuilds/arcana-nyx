@@ -30,6 +30,7 @@ export function DeckScopeSelector({
           <Button
             key={option.value}
             variant={selectedScope === option.value ? "contained" : "outlined"}
+            aria-pressed={selectedScope === option.value}
             size="small"
             onClick={() => onSelectScope(option.value)}
             sx={{ borderRadius: 999 }}

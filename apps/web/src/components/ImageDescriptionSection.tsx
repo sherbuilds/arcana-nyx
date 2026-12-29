@@ -18,6 +18,8 @@ interface ImageDescriptionSectionProps {
   orientation?: CardOrientation;
   language: SupportedLanguage;
   direction?: "row" | "column";
+  /** Semantic level of the card name (visual size is unchanged). */
+  titleComponent?: "h2" | "h3";
 }
 
 export default function ImageDescriptionSection({
@@ -25,6 +27,7 @@ export default function ImageDescriptionSection({
   orientation,
   language,
   direction = "row",
+  titleComponent = "h2",
 }: ImageDescriptionSectionProps) {
   const card = drawnCard.card;
   const activeOrientation = orientation ?? drawnCard.orientation;
@@ -47,6 +50,7 @@ export default function ImageDescriptionSection({
       >
         <Typography
           variant="h5"
+          component={titleComponent}
           sx={{
             fontWeight: 700,
             lineHeight: 1.15,
@@ -84,7 +88,7 @@ export default function ImageDescriptionSection({
             variant="caption"
             sx={{
               display: "block",
-              color: "text.disabled",
+              color: "text.secondary",
               textTransform: "uppercase",
               mt: 1,
             }}
@@ -93,6 +97,7 @@ export default function ImageDescriptionSection({
           </Typography>
           <Typography
             variant="h6"
+            component="p"
             sx={{
               fontFamily: "var(--font-display)",
               color: "primary.light",

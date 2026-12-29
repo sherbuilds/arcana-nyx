@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Box,
   Button,
@@ -48,6 +48,8 @@ export function DailyView({ language }: { language: SupportedLanguage }) {
   // Today's draw lives in localStorage, so nothing below the header renders
   // until it has been read (avoids flashing the deck before a saved draw).
   const [isMounted, setIsMounted] = useState(false);
+  // The card that opened the dialog is gone once drawn, so focus returns here.
+  const viewDetailsRef = useRef<HTMLButtonElement>(null);
   const theme = useTheme();
   const isSmall = useMediaQuery(theme.breakpoints.down("sm"));
   const text = getUiText(language).daily;
@@ -147,6 +149,7 @@ export function DailyView({ language }: { language: SupportedLanguage }) {
           <Stack spacing={3}>
             <Stack direction="row" spacing={1.25}>
               <Button
+                ref={viewDetailsRef}
                 variant="contained"
                 color="primary"
                 onClick={handleOpenResults}
@@ -171,8 +174,10 @@ export function DailyView({ language }: { language: SupportedLanguage }) {
               card={drawnCard.card}
               orientationTab={orientationTab}
               language={language}
+              drawnOrientation={drawnCard.orientation}
               isFullScreen={isSmall}
               onClose={() => setResultOpen(false)}
+              onExited={() => viewDetailsRef.current?.focus()}
               onOrientationChange={setOrientationTab}
             />
           </Stack>

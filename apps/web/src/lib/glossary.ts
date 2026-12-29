@@ -24,6 +24,12 @@ export interface DeckScopeOption {
   label: string;
 }
 
+/** A tab label with a decorative icon kept apart, so it is not read aloud. */
+export interface SectionTab {
+  icon: string;
+  label: string;
+}
+
 export interface UiText {
   common: {
     appName: string;
@@ -49,7 +55,6 @@ export interface UiText {
     cardCount: (count: number) => string;
     filterLabel: string;
     filters: Record<CardsFilterValue, string>;
-    openCard: (name: string) => string;
   };
   daily: {
     title: string;
@@ -68,7 +73,8 @@ export interface UiText {
     close: string;
     orientationTabsLabel: string;
     sectionTabsLabel: string;
-    sectionTabs: [string, string, string];
+    sectionTabs: [SectionTab, SectionTab, SectionTab];
+    yourDraw: string;
     keyword: string;
     description: string;
     meaning: string;
@@ -114,7 +120,6 @@ const UI_TEXT: Record<SupportedLanguage, UiText> = {
         swords: "Swords",
         pentacles: "Pentacles",
       },
-      openCard: (name) => `Open details for ${name}`,
     },
     daily: {
       title: "Daily Draw",
@@ -138,7 +143,12 @@ const UI_TEXT: Record<SupportedLanguage, UiText> = {
       close: "Close card details",
       orientationTabsLabel: "Card orientation",
       sectionTabsLabel: "Card insight sections",
-      sectionTabs: ["🌙 Meaning", "✨ Aspects", "🌟 Contexts"],
+      sectionTabs: [
+        { icon: "🌙", label: "Meaning" },
+        { icon: "✨", label: "Aspects" },
+        { icon: "🌟", label: "Contexts" },
+      ],
+      yourDraw: "your draw",
       keyword: "Keyword",
       description: "Description",
       meaning: "Meaning",
@@ -193,7 +203,6 @@ const UI_TEXT: Record<SupportedLanguage, UiText> = {
         swords: "寶劍",
         pentacles: "錢幣",
       },
-      openCard: (name) => `查看「${name}」的詳情`,
     },
     daily: {
       title: "每日抽牌",
@@ -213,7 +222,12 @@ const UI_TEXT: Record<SupportedLanguage, UiText> = {
       close: "關閉卡牌詳情",
       orientationTabsLabel: "牌位方向",
       sectionTabsLabel: "卡牌內容分頁",
-      sectionTabs: ["🌙 牌義", "✨ 面向", "🌟 情境"],
+      sectionTabs: [
+        { icon: "🌙", label: "牌義" },
+        { icon: "✨", label: "面向" },
+        { icon: "🌟", label: "情境" },
+      ],
+      yourDraw: "你抽到的牌位",
       keyword: "關鍵字",
       description: "描述",
       meaning: "含義",

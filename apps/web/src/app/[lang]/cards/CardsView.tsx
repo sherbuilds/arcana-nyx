@@ -121,7 +121,6 @@ export function CardsView({ language }: { language: SupportedLanguage }) {
               <Grid key={card.id} size={{ xs: 6 }}>
                 <ButtonBase
                   onClick={() => setSelectedCard(card)}
-                  aria-label={text.openCard(name)}
                   focusRipple
                   sx={{
                     display: "block",

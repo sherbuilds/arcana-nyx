@@ -100,6 +100,7 @@ export function AppNavbar({ language }: { language: SupportedLanguage }) {
             </Box>
             <Typography
               variant="h6"
+              component="span"
               sx={{
                 fontFamily:
                   lang === "zh"
@@ -122,7 +123,8 @@ export function AppNavbar({ language }: { language: SupportedLanguage }) {
             </Typography>
           </Stack>
 
-          {/* Language switch */}
+          {/* Language switch. The visible labels are decorative: the switch
+              has its own accessible name. */}
           <Stack
             direction="row"
             spacing={0.5}
@@ -130,11 +132,13 @@ export function AppNavbar({ language }: { language: SupportedLanguage }) {
           >
             <Typography
               variant="caption"
+              lang="en"
+              aria-hidden="true"
               sx={{
                 fontWeight: 700,
                 fontSize: "0.68rem",
                 letterSpacing: 0.6,
-                color: lang === "en" ? "primary.light" : "text.disabled",
+                color: lang === "en" ? "primary.light" : "text.secondary",
                 transition: "color 0.2s",
               }}
             >
@@ -145,16 +149,20 @@ export function AppNavbar({ language }: { language: SupportedLanguage }) {
               checked={lang === "zh"}
               onChange={(_event, checked) => setLanguage(checked ? "zh" : "en")}
               color="primary"
-              slotProps={{ input: { "aria-label": text.languageSwitch } }}
+              slotProps={{
+                input: { role: "switch", "aria-label": text.languageSwitch },
+              }}
               sx={{ mx: -0.5 }}
             />
             <Typography
               variant="caption"
+              lang="zh-Hant"
+              aria-hidden="true"
               sx={{
                 fontWeight: 700,
                 fontSize: "0.68rem",
                 letterSpacing: 0.6,
-                color: lang === "zh" ? "primary.light" : "text.disabled",
+                color: lang === "zh" ? "primary.light" : "text.secondary",
                 transition: "color 0.2s",
               }}
             >

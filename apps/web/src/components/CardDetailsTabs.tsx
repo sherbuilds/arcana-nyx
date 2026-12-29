@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Box, Tab, Tabs } from "@mui/material";
 import type {
   CardOrientation,
@@ -30,6 +30,9 @@ export function CardDetailsTabs({
 
   const text = getUiText(language).details;
   const maxStep = text.sectionTabs.length - 1;
+  const baseId = useId();
+  const panelId = `${baseId}-section-panel`;
+  const tabId = (index: number) => `${baseId}-section-${index}`;
 
   const handleNext = () => {
     setActiveStep((current) => Math.min(current + 1, maxStep));
@@ -67,7 +70,12 @@ export function CardDetailsTabs({
         flex: 1,
       }}
     >
+      {/* Focusable so keyboard users can scroll the section content. */}
       <Box
+        role="tabpanel"
+        id={panelId}
+        aria-labelledby={tabId(activeStep)}
+        tabIndex={0}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
         sx={{
@@ -77,6 +85,10 @@ export function CardDetailsTabs({
           px: { xs: 2, sm: 3 },
           py: 3,
           touchAction: "pan-y",
+          outline: "none",
+          "&:focus-visible": {
+            boxShadow: "inset 0 0 0 2px #F2D38B",
+          },
         }}
       >
         {activeStep === 0 && (
@@ -84,6 +96,7 @@ export function CardDetailsTabs({
             drawnCard={drawnCard}
             orientation={orientation}
             language={language}
+            titleComponent="h3"
           />
         )}
 
@@ -134,7 +147,7 @@ export function CardDetailsTabs({
               minHeight: 40,
               px: { xs: 0.5, sm: 1 },
               py: 0.75,
-              color: "text.disabled",
+              color: "text.secondary",
               fontSize: { xs: "0.68rem", sm: "0.74rem" },
               fontWeight: 700,
               lineHeight: 1.15,
@@ -145,7 +158,7 @@ export function CardDetailsTabs({
             },
 
             "& .MuiTab-root:hover": {
-              color: "text.secondary",
+              color: "text.primary",
             },
 
             "& .MuiTab-root.Mui-selected": {
@@ -154,8 +167,18 @@ export function CardDetailsTabs({
             },
           }}
         >
-          {text.sectionTabs.map((label) => (
-            <Tab key={label} label={label} />
+          {text.sectionTabs.map(({ icon, label }, index) => (
+            <Tab
+              key={label}
+              id={tabId(index)}
+              aria-controls={panelId}
+              label={
+                <span>
+                  <span aria-hidden="true">{icon} </span>
+                  {label}
+                </span>
+              }
+            />
           ))}
         </Tabs>
       </Box>
