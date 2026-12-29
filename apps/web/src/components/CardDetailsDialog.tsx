@@ -1,5 +1,6 @@
 "use client";
 
+import { useId } from "react";
 import CloseIcon from "@mui/icons-material/Close";
 import {
   Box,
@@ -9,8 +10,14 @@ import {
   Tab,
   Tabs,
 } from "@mui/material";
-import type { SupportedLanguage, TarotCard } from "@cometpisces/tarot-kit";
+import {
+  getLocalizedText,
+  type CardOrientation,
+  type SupportedLanguage,
+  type TarotCard,
+} from "@cometpisces/tarot-kit";
 import { CardDetailsTabs } from "@/components/CardDetailsTabs";
+import { visuallyHidden } from "@/lib/a11y";
 import { getOrientationLabel, getUiText } from "@/lib/glossary";
 
 interface CardDetailsDialogProps {
@@ -18,31 +25,48 @@ interface CardDetailsDialogProps {
   card: TarotCard;
   orientationTab: number;
   language: SupportedLanguage;
+  /** The orientation the user drew, marked on its tab (Daily Draw only). */
+  drawnOrientation?: CardOrientation;
   isFullScreen?: boolean;
   onClose: () => void;
+  /** Called once the close transition has finished. */
+  onExited?: () => void;
   onOrientationChange: (value: number) => void;
 }
+
+const ORIENTATIONS: CardOrientation[] = ["upright", "reversed"];
 
 export function CardDetailsDialog({
   open,
   card,
   orientationTab,
   language,
+  drawnOrientation,
   isFullScreen = false,
   onClose,
+  onExited,
   onOrientationChange,
 }: CardDetailsDialogProps) {
-  const orientation = orientationTab === 0 ? "upright" : "reversed";
+  const orientation = ORIENTATIONS[orientationTab] ?? "upright";
   const text = getUiText(language).details;
+  const baseId = useId();
+  const titleId = `${baseId}-title`;
+  const orientationPanelId = `${baseId}-orientation-panel`;
+  const orientationTabId = (index: number) => `${baseId}-orientation-${index}`;
 
   return (
     <Dialog
       open={open}
       onClose={onClose}
+      aria-labelledby={titleId}
       maxWidth="sm"
       fullWidth
       fullScreen={isFullScreen}
+      // Focus is returned by the caller in onExited when it provides one,
+      // because the element that opened the dialog may no longer exist.
+      disableRestoreFocus={!!onExited}
       slotProps={{
+        transition: { onExited },
         paper: {
           sx: {
             bgcolor: "background.default",
@@ -63,6 +87,11 @@ export function CardDetailsDialog({
         },
       }}
     >
+      {/* Stable accessible name, present whichever section is shown. */}
+      <Box component="h2" id={titleId} sx={visuallyHidden}>
+        {getLocalizedText(card.name, language)}
+      </Box>
+
       <IconButton
         onClick={onClose}
         aria-label={text.close}
@@ -123,17 +152,61 @@ export function CardDetailsDialog({
               },
             }}
           >
-            <Tab label={getOrientationLabel("upright", language)} />
-            <Tab label={getOrientationLabel("reversed", language)} />
+            {ORIENTATIONS.map((value, index) => (
+              <Tab
+                key={value}
+                id={orientationTabId(index)}
+                aria-controls={orientationPanelId}
+                label={
+                  <Box
+                    component="span"
+                    sx={{ display: "inline-flex", alignItems: "center" }}
+                  >
+                    {getOrientationLabel(value, language)}
+                    {drawnOrientation === value && (
+                      <>
+                        <Box
+                          component="span"
+                          aria-hidden="true"
+                          sx={{
+                            width: 6,
+                            height: 6,
+                            ml: 0.75,
+                            borderRadius: "50%",
+                            bgcolor: "secondary.main",
+                          }}
+                        />
+                        <Box component="span" sx={visuallyHidden}>
+                          {` (${text.yourDraw})`}
+                        </Box>
+                      </>
+                    )}
+                  </Box>
+                }
+              />
+            ))}
           </Tabs>
         </Box>
 
-        <CardDetailsTabs
-          key={`${card.id}-${orientationTab}`}
-          drawnCard={{ card, orientation }}
-          orientation={orientation}
-          language={language}
-        />
+        <Box
+          role="tabpanel"
+          id={orientationPanelId}
+          aria-labelledby={orientationTabId(orientationTab)}
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            flex: 1,
+            minHeight: 0,
+          }}
+        >
+          {/* Keyed by card only, so the section survives an orientation switch. */}
+          <CardDetailsTabs
+            key={card.id}
+            drawnCard={{ card, orientation }}
+            orientation={orientation}
+            language={language}
+          />
+        </Box>
       </DialogContent>
     </Dialog>
   );
