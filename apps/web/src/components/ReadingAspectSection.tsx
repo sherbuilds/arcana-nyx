@@ -38,6 +38,7 @@ export function ReadingAspectSection({
     <Stack>
       <Typography
         variant="h5"
+        component="h3"
         sx={{
           mb: 1,
           fontFamily: "var(--font-display)",
@@ -54,6 +55,7 @@ export function ReadingAspectSection({
             {index > 0 && <Divider sx={{ mb: 1.5, opacity: 0.3 }} />}
             <Typography
               variant="h6"
+              component="h4"
               sx={{
                 color: "primary.light",
                 mb: 0.5,
