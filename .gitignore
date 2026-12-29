@@ -5,3 +5,6 @@ dist
 __pycache__/
 *.py[cod]
 .venv/
+
+# pnpm store (when configured inside the repository)
+.pnpm-store
