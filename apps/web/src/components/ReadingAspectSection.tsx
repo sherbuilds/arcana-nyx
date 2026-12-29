@@ -6,6 +6,7 @@ import type {
   CardOrientation,
   SupportedLanguage,
 } from "@cometpisces/tarot-kit";
+import { getLocalizedText } from "@cometpisces/tarot-kit";
 import { getUiText } from "@/lib/glossary";
 
 interface ReadingAspectSectionProps {
@@ -74,7 +75,7 @@ export function ReadingAspectSection({
                 gap: 0.5,
               }}
             >
-              {readingAspects[aspect][orientation][language]
+              {getLocalizedText(readingAspects[aspect][orientation], language)
                 .split("/")
                 .map((phrase, idx) => (
                   <Chip

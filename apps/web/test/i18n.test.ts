@@ -71,3 +71,15 @@ describe("UI dictionary", () => {
     }
   });
 });
+
+describe("Library card order", () => {
+  it("follows the filter chip order in both languages", async () => {
+    const { CARD_GROUP_ORDER } = await import("@/lib/glossary");
+    for (const lang of ["en", "zh"] as const) {
+      const chips = Object.keys(getUiText(lang).cards.filters).filter(
+        (key) => key !== "all",
+      );
+      expect(chips).toEqual([...CARD_GROUP_ORDER]);
+    }
+  });
+});

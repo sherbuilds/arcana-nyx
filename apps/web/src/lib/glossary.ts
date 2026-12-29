@@ -1,6 +1,7 @@
 import type {
   CardOrientation,
   DeckScope,
+  MinorArcanaSuit,
   SupportedLanguage,
   TarotCardContextualMeanings,
   TarotCardReadingAspects,
@@ -11,13 +12,19 @@ import type {
  * card data in @cometpisces/tarot-kit.
  */
 
-export type CardsFilterValue =
-  | "all"
-  | "major"
-  | "wands"
-  | "cups"
-  | "swords"
-  | "pentacles";
+export type CardsFilterValue = "all" | "major" | MinorArcanaSuit;
+
+/**
+ * Card groups in the order the Library shows its filter chips. The "All" view
+ * lists cards in this order too.
+ */
+export const CARD_GROUP_ORDER = [
+  "major",
+  "wands",
+  "cups",
+  "swords",
+  "pentacles",
+] as const satisfies readonly Exclude<CardsFilterValue, "all">[];
 
 export interface DeckScopeOption {
   value: DeckScope;

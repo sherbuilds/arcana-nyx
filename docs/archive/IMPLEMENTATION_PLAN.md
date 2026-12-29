@@ -1,3 +1,5 @@
+> **Archived 2026-12-29 (stale).** Kept as a historical record. Its valid requirements are preserved as REQ-01…REQ-55 in [`docs/audit/13_REQUIREMENTS_FROM_IMPLEMENTATION_PLAN.md`](../audit/13_REQUIREMENTS_FROM_IMPLEMENTATION_PLAN.md); current work is planned in [`docs/MASTER_ROADMAP.md`](../MASTER_ROADMAP.md).
+
 # Arcana Nyx Implementation Plan
 
 ## 1. Project Vision

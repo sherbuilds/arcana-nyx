@@ -147,7 +147,7 @@ export default function ImageDescriptionSection({
                 color="text.secondary"
                 sx={{ mt: 0.5, lineHeight: 1.8 }}
               >
-                {card.meaning[activeOrientation][language]}
+                {getLocalizedText(card.meaning[activeOrientation], language)}
               </Typography>
             </Box>
           </Stack>
