@@ -1,3 +1,5 @@
+> **Archived 2026-12-29 (stale).** Kept as a historical record. Its valid requirements are preserved as REQ-01…REQ-55 in [`docs/audit/13_REQUIREMENTS_FROM_IMPLEMENTATION_PLAN.md`](../audit/13_REQUIREMENTS_FROM_IMPLEMENTATION_PLAN.md); current work is planned in [`docs/MASTER_ROADMAP.md`](../MASTER_ROADMAP.md).
+
 # Plan: Enhanced Daily Draw & Card Library with Full Reading Details
 
 Improve the daily draw experience with proper card sizing, visual card deck interaction, reversed card rotation, and comprehensive reading information display. Extend enhancements to the card library with expandable card views.

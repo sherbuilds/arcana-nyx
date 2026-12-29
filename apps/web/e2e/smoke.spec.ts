@@ -5,8 +5,20 @@ import { expect, test, type Page } from "@playwright/test";
 // (E2E_BASE_URL).
 
 const languages = [
-  { lang: "en", htmlLang: "en", viewDetails: "View details" },
-  { lang: "zh", htmlLang: "zh-Hant", viewDetails: "查看詳情" },
+  {
+    lang: "en",
+    htmlLang: "en",
+    viewDetails: "View details",
+    firstCard: "The Fool",
+    firstMinorCard: "Ace of Wands",
+  },
+  {
+    lang: "zh",
+    htmlLang: "zh-Hant",
+    viewDetails: "查看詳情",
+    firstCard: "愚者",
+    firstMinorCard: "權杖一",
+  },
 ] as const;
 
 function collectErrors(page: Page) {
@@ -46,7 +58,13 @@ test("unknown routes show the not-found page", async ({ page }) => {
   expect(response?.status()).toBe(404);
 });
 
-for (const { lang, htmlLang, viewDetails } of languages) {
+for (const {
+  lang,
+  htmlLang,
+  viewDetails,
+  firstCard,
+  firstMinorCard,
+} of languages) {
   test.describe(lang, () => {
     test("home and navigation", async ({ page }) => {
       const errors = collectErrors(page);
@@ -90,6 +108,9 @@ for (const { lang, htmlLang, viewDetails } of languages) {
       const cards = page.locator("main button:has(img)");
       await expect(cards).toHaveCount(78);
       await expectImagesLoaded(page, "main button img");
+      // "All" follows the filter chip order: Major Arcana, then Wands first.
+      await expect(cards.first()).toContainText(firstCard);
+      await expect(cards.nth(22)).toContainText(firstMinorCard);
 
       await cards.first().click();
       await expect(page.getByRole("dialog")).toBeVisible();

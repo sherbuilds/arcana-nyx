@@ -1,7 +1,8 @@
 import { Chip } from "@mui/material";
+import type { CardOrientation } from "@cometpisces/tarot-kit";
 
 interface OrientationChipProps {
-  orientation: "upright" | "reversed";
+  orientation: CardOrientation;
   label: string;
 }
 

@@ -14,12 +14,6 @@
     "test": "pnpm -r --if-present test",
     "test:e2e": "pnpm --filter web test:e2e"
   },
-  "dependencies": {
-    "@emotion/react": "^11.14.0",
-    "@emotion/styled": "^11.14.1",
-    "@mui/icons-material": "^9.0.0",
-    "@mui/material": "^9.0.0"
-  },
   "devDependencies": {
     "husky": "^9.1.7",
     "lint-staged": "^17.0.8",

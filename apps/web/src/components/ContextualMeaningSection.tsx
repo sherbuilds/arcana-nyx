@@ -6,6 +6,7 @@ import type {
   CardOrientation,
   SupportedLanguage,
 } from "@cometpisces/tarot-kit";
+import { getLocalizedText } from "@cometpisces/tarot-kit";
 import { getUiText } from "@/lib/glossary";
 
 interface ContextualMeaningSectionProps {
@@ -82,7 +83,10 @@ export function ContextualMeaningSection({
                 gap: 0.7,
               }}
             >
-              {contextualMeanings[context][orientation][language]
+              {getLocalizedText(
+                contextualMeanings[context][orientation],
+                language,
+              )
                 .split("/")
                 .map((phrase, idx) => (
                   <Chip
