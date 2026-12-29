@@ -11,7 +11,8 @@
     "lint": "pnpm --filter web lint",
     "prepare": "husky",
     "typecheck": "pnpm -r --if-present typecheck",
-    "test": "pnpm -r --if-present test"
+    "test": "pnpm -r --if-present test",
+    "test:e2e": "pnpm --filter web test:e2e"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",

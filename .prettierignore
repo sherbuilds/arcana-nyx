@@ -6,3 +6,5 @@ coverage
 pnpm-lock.yaml
 apps/web/public/images/rider-waite
 .pytest_cache
+apps/web/test-results
+apps/web/playwright-report
